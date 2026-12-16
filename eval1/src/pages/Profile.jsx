@@ -1,30 +1,38 @@
-import './Profile.css';
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { 
   User, Mail, Phone, GraduationCap, Award, 
   Ticket, Heart, MessageSquare, Edit, ShieldCheck, 
-  Sparkles, Calendar 
+  Sparkles, Calendar, Plus, Eye, Edit3, ArrowRight, CheckCircle2, UserCheck
 } from 'lucide-react';
-import { useAuth } from '../../context/AuthContext';
-import { useEvents } from '../../context/EventContext';
-import { categories } from '../../data/categoriesData';
-import Modal from '../../components/Modal/Modal';
+import { useAuth } from '../context/AuthContext';
+import { useEvents } from '../context/EventContext';
+import { categories } from '../data/categoriesData';
+import { formatDate, formatPrice } from '../utils/helpers';
+import Modal from '../components/Modal';
 
 export default function Profile() {
-  const { user, updateProfile } = useAuth();
-  const { bookings, wishlist, reviews, showToast } = useEvents();
+  const { user, isFacultyAdmin, updateProfile } = useAuth();
+  const { events, bookings, wishlist, reviews, showToast } = useEvents();
+  const navigate = useNavigate();
 
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [formData, setFormData] = useState({
     name: user?.name || '',
-    college: user?.college || '',
-    department: user?.department || '',
+    college: user?.college || 'Chitkara University',
+    department: user?.department || 'Computer Science & Engineering',
     phone: user?.phone || '',
     bio: user?.bio || ''
   });
 
-  const totalSpent = bookings.reduce((sum, b) => sum + (b.totalAmount || 0), 0);
+  const totalSpent = bookings
+    .filter((b) => b.status === 'Confirmed')
+    .reduce((sum, b) => sum + (b.totalAmount || 0), 0);
+
+  // Student created events (Requirement #3 & #9)
+  const myCreatedEvents = events.filter(
+    (e) => e.createdByStudent || e.creatorEmail === user?.email || (e.organizer && e.organizer.name === user?.name)
+  );
 
   const handleUpdate = (e) => {
     e.preventDefault();
@@ -64,8 +72,11 @@ export default function Profile() {
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
                   <h1 style={{ fontSize: '1.6rem', fontWeight: 800, margin: 0 }}>{user?.name}</h1>
-                  <span className={`badge ${user?.role === 'admin' ? 'badge-gold' : user?.role === 'organizer' ? 'badge-purple' : ''}`}>
-                    {user?.role}
+                  <span className={`badge ${user?.role === 'admin' ? 'badge-gold' : user?.role === 'organizer' ? 'badge-purple' : ''}`} style={{ textTransform: 'capitalize' }}>
+                    {user?.role || 'Student'}
+                  </span>
+                  <span className="badge" style={{ background: 'rgba(99, 102, 241, 0.15)', color: 'var(--primary-teal-light)' }}>
+                    Chitkara University
                   </span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.85rem', color: 'var(--text-secondary)', flexWrap: 'wrap' }}>
@@ -77,7 +88,7 @@ export default function Profile() {
                   <span>Roll No: <strong>{user?.rollNo || '2026-CSE-AIML-042'}</strong></span>
                 </div>
                 <p style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginTop: '8px', margin: '8px 0 0' }}>
-                  {user?.bio || 'Passionate engineering undergrad attending AI hackathons and campus fests.'}
+                  {user?.bio || 'Passionate student developer and event coordinator at Chitkara University.'}
                 </p>
               </div>
             </div>
@@ -104,28 +115,106 @@ export default function Profile() {
           </div>
 
           <div className="card" style={{ textAlign: 'center' }}>
-            <MessageSquare size={24} color="var(--primary-purple)" style={{ margin: '0 auto 8px' }} />
-            <span style={{ fontSize: '1.8rem', fontWeight: 800, display: 'block' }}>{reviews.length}</span>
-            <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>Reviews Given</span>
+            <Calendar size={24} color="var(--accent-emerald)" style={{ margin: '0 auto 8px' }} />
+            <span style={{ fontSize: '1.8rem', fontWeight: 800, display: 'block', color: 'var(--accent-emerald)' }}>
+              {myCreatedEvents.length}
+            </span>
+            <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>Events Created</span>
           </div>
 
           <div className="card" style={{ textAlign: 'center' }}>
             <Award size={24} color="var(--accent-gold)" style={{ margin: '0 auto 8px' }} />
-            <span style={{ fontSize: '1.8rem', fontWeight: 800, display: 'block', color: 'var(--accent-emerald)' }}>
-              ₹{totalSpent}
+            <span style={{ fontSize: '1.8rem', fontWeight: 800, display: 'block', color: 'var(--primary-teal-light)' }}>
+              {formatPrice(totalSpent)}
             </span>
-            <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>Total Spent</span>
+            <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>Confirmed Spend</span>
           </div>
         </div>
 
-        {/* 3. STUDENT INTERESTS & AI RECOMMENDATION PREFERENCES */}
+        {/* 3. FACULTY EVENT MANAGEMENT (ONLY FACULTY ADMIN) */}
+        {isFacultyAdmin && (
+        <div className="card" style={{ marginBottom: '32px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', flexWrap: 'wrap', gap: '12px' }}>
+            <div>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, margin: '0 0 4px' }}>
+                Events Managed by You ({myCreatedEvents.length})
+              </h3>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', margin: 0 }}>
+                Campus hackathons, workshops, and competitions you have published.
+              </p>
+            </div>
+            <Link to="/create-event" className="btn btn-primary btn-sm" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <Plus size={15} />
+              <span>Create New Event</span>
+            </Link>
+          </div>
+
+          {myCreatedEvents.length > 0 ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              {myCreatedEvents.map((evt) => (
+                <div
+                  key={evt.id}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    padding: '14px 18px',
+                    background: 'var(--bg-surface)',
+                    borderRadius: 'var(--radius-md)',
+                    border: '1px solid var(--border-color)',
+                    flexWrap: 'wrap',
+                    gap: '12px'
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                    <img src={evt.image} alt={evt.title} style={{ width: '56px', height: '56px', borderRadius: '8px', objectFit: 'cover' }} />
+                    <div>
+                      <div style={{ display: 'flex', gap: '6px', alignItems: 'center', marginBottom: '2px' }}>
+                        <span className="badge">{evt.category}</span>
+                        <span className="badge badge-free" style={{ fontSize: '0.7rem' }}>● {evt.status || 'Upcoming'}</span>
+                      </div>
+                      <strong style={{ fontSize: '0.95rem', display: 'block' }}>{evt.title}</strong>
+                      <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+                        {formatDate(evt.date)} • {evt.venue}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <Link to={`/event/${evt.id}`} className="btn btn-outline btn-sm">
+                      <Eye size={14} />
+                      <span>View</span>
+                    </Link>
+                    <Link to={`/edit-event/${evt.id}`} className="btn btn-secondary btn-sm">
+                      <Edit3 size={14} />
+                      <span>Edit</span>
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div style={{ textAlign: 'center', padding: '24px', background: 'var(--bg-surface)', borderRadius: 'var(--radius-md)', border: '1px dashed var(--border-color)' }}>
+              <Calendar size={32} color="var(--text-muted)" style={{ margin: '0 auto 8px' }} />
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '14px' }}>
+                No faculty-created events yet. Click below to publish a new event.
+              </p>
+              <Link to="/create-event" className="btn btn-primary btn-sm">
+                <span>Create First Event</span>
+              </Link>
+            </div>
+          )}
+        </div>
+        )}
+
+        {/* 4. STUDENT INTERESTS */}
         <div className="card" style={{ marginBottom: '32px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
             <Sparkles size={18} color="var(--primary-teal-light)" />
-            <h3 style={{ fontSize: '1.2rem', margin: 0 }}>My Interest Tags & AI Recommendations</h3>
+            <h3 style={{ fontSize: '1.2rem', margin: 0 }}>My Event Category Interests</h3>
           </div>
           <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '16px' }}>
-            Eventora's rule-based AI engine uses these categories to curate recommendations on your home feed. Click to toggle.
+            Select categories you are passionate about to personalize your event exploration feed.
           </p>
 
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
@@ -146,8 +235,8 @@ export default function Profile() {
           </div>
         </div>
 
-        {/* 4. QUICK PORTAL SHORTCUTS */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '16px' }}>
+        {/* 6. QUICK PORTAL SHORTCUTS */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
           <Link to="/my-bookings" className="card hover-lift" style={{ textDecoration: 'none' }}>
             <Ticket size={22} color="var(--primary-teal-light)" style={{ marginBottom: '8px' }} />
             <h4 style={{ margin: '0 0 4px', fontSize: '1rem' }}>My Bookings</h4>
@@ -160,11 +249,21 @@ export default function Profile() {
             <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Saved college events</span>
           </Link>
 
-          <Link to="/dashboard" className="card hover-lift" style={{ textDecoration: 'none' }}>
-            <Award size={22} color="var(--primary-purple)" style={{ marginBottom: '8px' }} />
-            <h4 style={{ margin: '0 0 4px', fontSize: '1rem' }}>Organizer Portal</h4>
-            <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Host and track event analytics</span>
-          </Link>
+          {isFacultyAdmin && (
+            <>
+              <Link to="/organizer/dashboard" className="card hover-lift" style={{ textDecoration: 'none' }}>
+                <Award size={22} color="var(--primary-purple)" style={{ marginBottom: '8px' }} />
+                <h4 style={{ margin: '0 0 4px', fontSize: '1rem' }}>Manage Events</h4>
+                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Host & manage campus events</span>
+              </Link>
+
+              <Link to="/organizer/scanner" className="card hover-lift" style={{ textDecoration: 'none' }}>
+                <ShieldCheck size={22} color="var(--accent-emerald)" style={{ marginBottom: '8px' }} />
+                <h4 style={{ margin: '0 0 4px', fontSize: '1rem' }}>QR Gate Scanner</h4>
+                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Verify student gate check-in</span>
+              </Link>
+            </>
+          )}
         </div>
 
         {/* Edit Profile Modal */}

@@ -1,13 +1,12 @@
-import './MyBookings.css';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Ticket, Calendar, Clock, MapPin, QrCode, 
   Trash2, AlertTriangle, ArrowRight, CheckCircle2, Printer, Users, FileText
 } from 'lucide-react';
-import { useEvents } from '../../context/EventContext';
-import { formatDate, formatPrice, printPdfReceipt } from '../../utils/helpers';
-import Modal from '../../components/Modal/Modal';
+import { useEvents } from '../context/EventContext';
+import { formatDate, formatPrice, printPdfReceipt } from '../utils/helpers';
+import Modal from '../components/Modal';
 
 export default function MyBookings() {
   const { bookings, cancelBooking } = useEvents();
@@ -107,6 +106,11 @@ export default function MyBookings() {
                       >
                         {booking.status}
                       </span>
+                      {booking.checkedIn && (
+                        <span className="badge" style={{ background: 'rgba(16, 185, 129, 0.2)', color: '#10b981', fontSize: '0.7rem', fontWeight: 700 }}>
+                          ✓ Scanned at Gate
+                        </span>
+                      )}
                       {booking.refundStatus && (
                         <span className="badge badge-gold" style={{ fontSize: '0.7rem' }}>
                           Refund: {booking.refundStatus}

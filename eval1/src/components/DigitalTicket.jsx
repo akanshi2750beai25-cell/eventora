@@ -1,12 +1,11 @@
-import './DigitalTicket.css';
 import React from 'react';
 import { 
   Calendar, Clock, MapPin, QrCode, Printer, 
   Share2, ShieldCheck, CheckCircle2, Ticket as TicketIcon 
 } from 'lucide-react';
-import { formatDate, formatPrice } from '../../utils/helpers';
-import { useEvents } from '../../context/EventContext';
-import QRCodeDisplay from '../QRCodeDisplay/QRCodeDisplay';
+import { formatDate, formatPrice } from '../utils/helpers';
+import { useEvents } from '../context/EventContext';
+import QRCodeDisplay from './QRCodeDisplay';
 
 export default function DigitalTicket({ booking }) {
   const { showToast } = useEvents();

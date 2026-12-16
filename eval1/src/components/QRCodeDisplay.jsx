@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import './QRCodeDisplay.css';
 import { ShieldCheck, CheckCircle2, Copy } from 'lucide-react';
 
 export default function QRCodeDisplay({

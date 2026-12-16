@@ -1,16 +1,27 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { initialEvents } from '../data/eventsData';
-import { initialReviews } from '../data/reviewsData';
+import { initialEvents, initialReviews } from '../data/eventsData';
 import { generateTicketId } from '../utils/helpers';
 
 const EventContext = createContext();
 
 export function EventProvider({ children }) {
-  // 1. Events State with LocalStorage
+  // 1. Events State with LocalStorage (Smart Seed & User Event Merge)
   const [events, setEvents] = useState(() => {
     try {
       const saved = localStorage.getItem('eventora_events');
-      return saved ? JSON.parse(saved) : initialEvents;
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          const initialIds = new Set(initialEvents.map((e) => e.id));
+          const userCreated = parsed.filter((e) => !initialIds.has(e.id));
+          // If stored events count is less than initialEvents, ensure all 54 seed events are present
+          if (parsed.length < initialEvents.length) {
+            return [...userCreated, ...initialEvents];
+          }
+          return parsed;
+        }
+      }
+      return initialEvents;
     } catch {
       return initialEvents;
     }
@@ -34,7 +45,7 @@ export function EventProvider({ children }) {
           time: '09:30 AM',
           venue: 'Main Auditorium, Campus Block A',
           city: 'Chandigarh',
-          attendeeName: 'Akanshi Sharma',
+          attendeeName: 'Akanshi Gupta',
           attendeeEmail: 'akanshi.cse@eventora.edu',
           studentId: '2026-CSE-AIML-042',
           ticketTier: 'Student Pass',
@@ -45,7 +56,8 @@ export function EventProvider({ children }) {
           transactionRef: 'PTM892104829104',
           status: 'Confirmed',
           bookedAt: '2026-10-18T10:30:00.000Z',
-          isGroupBooking: false
+          isGroupBooking: false,
+          checkedIn: false
         },
         {
           id: 'bk-102',
@@ -57,7 +69,7 @@ export function EventProvider({ children }) {
           time: '06:00 PM',
           venue: 'Campus Open Air Amphitheatre',
           city: 'Chandigarh',
-          attendeeName: 'Akanshi Sharma',
+          attendeeName: 'Akanshi Gupta',
           attendeeEmail: 'akanshi.cse@eventora.edu',
           studentId: '2026-CSE-AIML-042',
           ticketTier: 'General Entry',
@@ -69,9 +81,10 @@ export function EventProvider({ children }) {
           status: 'Confirmed',
           bookedAt: '2026-10-19T14:15:00.000Z',
           isGroupBooking: true,
+          checkedIn: false,
           groupName: 'Hostel 4 Squad',
           groupAttendees: [
-            { name: 'Akanshi Sharma', studentId: '2026-CSE-042', share: 249 },
+            { name: 'Akanshi Gupta', studentId: '2026-CSE-042', share: 249 },
             { name: 'Mridul Verma', studentId: '2026-CSE-058', share: 249 },
             { name: 'Priyanshi Saxena', studentId: '2026-CSE-084', share: 249 },
             { name: 'Kuvum Rajput', studentId: '2026-CSE-019', share: 249 }
@@ -93,52 +106,7 @@ export function EventProvider({ children }) {
     }
   });
 
-  // 4. Notifications State (Requirement #11)
-  const [notifications, setNotifications] = useState(() => {
-    try {
-      const saved = localStorage.getItem('eventora_notifications');
-      if (saved) return JSON.parse(saved);
-
-      return [
-        {
-          id: 'notif-1',
-          title: 'Booking Confirmed: Group Pass',
-          message: 'Your 4-person group pass for Pulse 2026 Rock Fest has been confirmed via Paytm.',
-          date: '2 hours ago',
-          type: 'booking',
-          read: false
-        },
-        {
-          id: 'notif-2',
-          title: 'New Hackathon Opened: HackArena 2026',
-          message: 'Computer Science Society opened 100 free registrations for the 36-hour hackathon.',
-          date: '5 hours ago',
-          type: 'event',
-          read: false
-        },
-        {
-          id: 'notif-3',
-          title: 'Event Reminder: AI Summit',
-          message: 'National AI & Machine Learning Summit begins this weekend at Main Auditorium.',
-          date: '1 day ago',
-          type: 'reminder',
-          read: true
-        },
-        {
-          id: 'notif-4',
-          title: 'Campus Entry Note',
-          message: 'Please keep your college student photo ID ready along with your digital QR boarding pass.',
-          date: '2 days ago',
-          type: 'info',
-          read: true
-        }
-      ];
-    } catch {
-      return [];
-    }
-  });
-
-  // 5. Reviews State
+  // 4. Reviews State
   const [reviews, setReviews] = useState(() => {
     try {
       const saved = localStorage.getItem('eventora_reviews');
@@ -148,7 +116,7 @@ export function EventProvider({ children }) {
     }
   });
 
-  // 6. Toast Notifications
+  // 5. Toast Notifications
   const [toast, setToast] = useState(null);
 
   // Sync state changes to localStorage
@@ -175,14 +143,6 @@ export function EventProvider({ children }) {
       console.warn('Wishlist storage error:', e);
     }
   }, [wishlist]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('eventora_notifications', JSON.stringify(notifications));
-    } catch (e) {
-      console.warn('Notifications storage error:', e);
-    }
-  }, [notifications]);
 
   useEffect(() => {
     try {
@@ -287,17 +247,6 @@ export function EventProvider({ children }) {
       })
     );
 
-    // Add notification
-    const newNotif = {
-      id: `notif-${Date.now()}`,
-      title: 'Booking Confirmed',
-      message: `Pass for ${bookingPayload.eventTitle} confirmed (${bookingPayload.quantity} ticket/s).`,
-      date: 'Just now',
-      type: 'booking',
-      read: false
-    };
-    setNotifications((prev) => [newNotif, ...prev]);
-
     setBookings((prev) => [newBooking, ...prev]);
     showToast('Pass confirmed! Digital ticket issued.', 'success');
     return newBooking;
@@ -321,17 +270,6 @@ export function EventProvider({ children }) {
       })
     );
 
-    // Add refund notification
-    const newNotif = {
-      id: `notif-${Date.now()}`,
-      title: 'Refund Processing',
-      message: `Cancellation initiated for booking #${bookingId}. Refund status updated.`,
-      date: 'Just now',
-      type: 'refund',
-      read: false
-    };
-    setNotifications((prev) => [newNotif, ...prev]);
-
     showToast('Booking cancelled. Demo refund initiated.', 'info');
   };
 
@@ -343,19 +281,96 @@ export function EventProvider({ children }) {
     showToast('Refund approved and settled to attendee account.', 'success');
   };
 
-  // Notification Operations
-  const markNotificationRead = (notifId) => {
-    setNotifications((prev) =>
-      prev.map((n) => (n.id === notifId ? { ...n, read: true } : n))
+  // Ticket Scanner & Check-In Operation (Requirement #7)
+  const checkInTicket = (ticketId, selectedEventId = null) => {
+    const cleanId = (ticketId || '').trim().toUpperCase();
+    if (!cleanId) {
+      showToast('Please enter or scan a valid Ticket ID', 'error');
+      return { success: false, status: 'empty', message: 'Please enter or scan a valid Ticket ID.' };
+    }
+
+    // Match by bookingId (EVT-...) or id (bk-...) or bookingRef
+    const found = bookings.find(
+      (b) =>
+        (b.bookingId && b.bookingId.toUpperCase() === cleanId) ||
+        (b.id && b.id.toUpperCase() === cleanId) ||
+        (b.bookingRef && b.bookingRef.toUpperCase() === cleanId)
     );
-  };
 
-  const markAllNotificationsRead = () => {
-    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
-    showToast('All notifications marked as read', 'info');
-  };
+    if (!found) {
+      showToast(`Invalid Ticket: #${cleanId} not found`, 'error');
+      return {
+        success: false,
+        status: 'not_found',
+        message: `Invalid Pass: No confirmed registration exists for pass #${cleanId}.`
+      };
+    }
 
-  const unreadNotificationCount = notifications.filter((n) => !n.read).length;
+    // Check event match if filtered by a specific event
+    if (selectedEventId && selectedEventId !== 'all' && found.eventId !== selectedEventId) {
+      showToast(`Mismatched Event Pass: Ticket is for "${found.eventTitle}"`, 'error');
+      return {
+        success: false,
+        status: 'wrong_event',
+        booking: found,
+        message: `Event Mismatch: This pass was issued for "${found.eventTitle}". Gate entry rejected for current event.`
+      };
+    }
+
+    // Check cancellation
+    if (found.status === 'Cancelled' || found.refundStatus === 'Refunded') {
+      showToast('Entry Denied: Booking was cancelled', 'error');
+      return {
+        success: false,
+        status: 'cancelled',
+        booking: found,
+        message: `Cancelled Pass: This booking was cancelled by attendee. Entry strictly prohibited.`
+      };
+    }
+
+    // Check confirmed payment status
+    if (found.status !== 'Confirmed') {
+      showToast('Entry Denied: Payment not confirmed', 'error');
+      return {
+        success: false,
+        status: 'unconfirmed',
+        booking: found,
+        message: `Payment Incomplete: Booking status is "${found.status}". Please verify payment receipt.`
+      };
+    }
+
+    // Check if already checked in
+    if (found.checkedIn) {
+      const timeStr = found.checkedInAt
+        ? new Date(found.checkedInAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        : 'earlier';
+      showToast(`⚠️ Duplicate Entry: Pass was already scanned at ${timeStr}`, 'error');
+      return {
+        success: false,
+        status: 'already_used',
+        booking: found,
+        message: `⚠️ ALREADY CHECKED IN: This pass was scanned at ${timeStr}. Duplicate entry is prohibited!`
+      };
+    }
+
+    // Successfully check-in
+    const checkInTime = new Date().toISOString();
+    setBookings((prev) =>
+      prev.map((b) =>
+        b.id === found.id || b.bookingId === found.bookingId
+          ? { ...b, checkedIn: true, checkedInAt: checkInTime }
+          : b
+      )
+    );
+
+    showToast(`Gate Verified! Welcome ${found.attendeeName} 🎉`, 'success');
+    return {
+      success: true,
+      status: 'valid',
+      booking: { ...found, checkedIn: true, checkedInAt: checkInTime },
+      message: `Verified! Entry authorized for ${found.attendeeName} (${found.ticketTier || 'General Pass'}).`
+    };
+  };
 
   // Add Review
   const addReview = (eventId, reviewData) => {
@@ -396,7 +411,6 @@ export function EventProvider({ children }) {
       localStorage.removeItem('eventora_events');
       localStorage.removeItem('eventora_bookings');
       localStorage.removeItem('eventora_wishlist');
-      localStorage.removeItem('eventora_notifications');
       localStorage.removeItem('eventora_reviews');
       setEvents(initialEvents);
       setWishlist(['evt-1', 'evt-2']);
@@ -411,7 +425,7 @@ export function EventProvider({ children }) {
           time: '09:30 AM',
           venue: 'Main Auditorium, Campus Block A',
           city: 'Chandigarh',
-          attendeeName: 'Akanshi Sharma',
+          attendeeName: 'Akanshi Gupta',
           attendeeEmail: 'akanshi.cse@eventora.edu',
           studentId: '2026-CSE-AIML-042',
           ticketTier: 'Student Pass',
@@ -422,7 +436,8 @@ export function EventProvider({ children }) {
           transactionRef: 'PTM892104829104',
           status: 'Confirmed',
           bookedAt: '2026-10-18T10:30:00.000Z',
-          isGroupBooking: false
+          isGroupBooking: false,
+          checkedIn: false
         }
       ]);
       showToast('Demo data reset to fresh state! Ready for presentation.', 'info');
@@ -437,7 +452,6 @@ export function EventProvider({ children }) {
         events,
         bookings,
         wishlist,
-        notifications,
         reviews,
         toast,
         showToast,
@@ -451,9 +465,7 @@ export function EventProvider({ children }) {
         createBooking,
         cancelBooking,
         approveRefund,
-        markNotificationRead,
-        markAllNotificationsRead,
-        unreadNotificationCount,
+        checkInTicket,
         addReview,
         resetDemoData
       }}
