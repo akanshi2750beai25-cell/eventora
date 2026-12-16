@@ -1,12 +1,13 @@
-import './Footer.css';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, Mail, Send, Heart, Shield, Code, Phone, MapPin } from 'lucide-react';
-import { useEvents } from '../../context/EventContext';
+import { Sparkles, Mail, Send, Shield, Code, MapPin } from 'lucide-react';
+import { useEvents } from '../context/EventContext';
+import { useAuth } from '../context/AuthContext';
 
 export default function Footer() {
   const [email, setEmail] = useState('');
   const { showToast } = useEvents();
+  const { isFacultyAdmin } = useAuth();
 
   const handleSubscribe = (e) => {
     e.preventDefault();
@@ -14,7 +15,7 @@ export default function Footer() {
       showToast('Please enter a valid college email address', 'error');
       return;
     }
-    showToast('Subscribed to Eventora campus alerts! 🚀', 'success');
+    showToast('Subscribed to Eventora campus updates!', 'success');
     setEmail('');
   };
 
@@ -31,7 +32,7 @@ export default function Footer() {
               <div>EVENTORA<span>.</span></div>
             </Link>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: '1.6', marginTop: '14px' }}>
-              Discover Events. Create Memories. The next-generation event management and smart booking platform built for campus students, clubs, and universities.
+              Discover Events. Create Memories. The event management and smart booking platform built for campus students, clubs, and universities.
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -49,24 +50,28 @@ export default function Footer() {
           <div>
             <h4 className="footer-heading">Platform</h4>
             <div className="footer-links-list">
-              <Link to="/">Home Overview</Link>
+              <Link to="/">Home</Link>
               <Link to="/explore">Explore Events</Link>
-              <Link to="/categories">Event Categories</Link>
-              <Link to="/create-event">Create New Event</Link>
-              <Link to="/my-bookings">Digital Tickets & Bookings</Link>
-              <Link to="/wishlist">Saved Wishlist</Link>
+              <Link to="/categories">Events & Categories</Link>
+              <Link to="/my-bookings">Tickets & Bookings</Link>
+              <Link to="/wishlist">Wishlist</Link>
             </div>
           </div>
 
-          {/* Dashboards & Portals */}
+          {/* Account & Portals */}
           <div>
-            <h4 className="footer-heading">Portals & Info</h4>
+            <h4 className="footer-heading">Account & Info</h4>
             <div className="footer-links-list">
-              <Link to="/dashboard">Organizer Dashboard</Link>
-              <Link to="/admin">Admin Moderation Panel</Link>
-              <Link to="/about">About & Project Mission</Link>
-              <Link to="/contact">Contact Campus Desk</Link>
-              <Link to="/profile">Student Profile</Link>
+              <Link to="/about">About Eventora</Link>
+              <Link to="/profile">Profile</Link>
+              <Link to="/login">Login</Link>
+              {isFacultyAdmin && (
+                <>
+                  <Link to="/create-event">Host Event</Link>
+                  <Link to="/admin/dashboard">Admin Portal</Link>
+                  <Link to="/organizer/dashboard">Manage Events</Link>
+                </>
+              )}
             </div>
           </div>
 
