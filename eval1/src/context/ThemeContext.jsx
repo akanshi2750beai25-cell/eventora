@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';//All of them can access the theme without passing props through every component.
+import React, { createContext, useContext, useEffect, useState } from 'react';
 
 const ThemeContext = createContext();
 
@@ -8,7 +8,7 @@ export function ThemeProvider({ children }) {
       const savedTheme = localStorage.getItem('eventora_theme');
       return savedTheme ? savedTheme : 'dark';
     } catch {
-      return 'dark';//It means React will execute this function when the state is initially created to determine the starting value.
+      return 'dark';
     }
   });
 
@@ -19,7 +19,7 @@ export function ThemeProvider({ children }) {
     } catch (e) {
       console.warn('LocalStorage error:', e);
     }
-  }, [theme]);//is called the dependency array.
+  }, [theme]);
 
   const toggleTheme = () => {
     setTheme((prevTheme) => (prevTheme === 'dark' ? 'light' : 'dark'));

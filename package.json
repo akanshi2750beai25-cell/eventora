@@ -6,10 +6,8 @@
   "scripts": {
     "dev": "vite eval1",
     "dev:eval1": "vite eval1",
-    "dev:eval2": "vite eval2",
     "build": "vite build eval1",
-    "build:eval1": "vite build eval1",
-    "build:eval2": "vite build eval2"
+    "build:eval1": "vite build eval1"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",

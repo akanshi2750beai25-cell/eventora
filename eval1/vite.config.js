@@ -7,5 +7,9 @@ export default defineConfig({
   server: {
     port: 5174,
     open: true
+  },
+  test: {
+    environment: 'jsdom',
+    globals: true
   }
 });
