@@ -1,15 +1,14 @@
-import './GroupBooking.css';
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { 
   Users, Ticket, Calendar, Clock, MapPin, ShieldCheck, 
-  CheckCircle2, ArrowRight, ArrowLeft, Tag, User, Mail, Phone,
+  CheckCircle2, ArrowRight, ArrowLeft, User, Mail, Phone,
   QrCode, Copy, Check, Printer, FileText, AlertCircle, Share2, Lock
 } from 'lucide-react';
-import { useEvents } from '../../context/EventContext';
-import { useAuth } from '../../context/AuthContext';
-import { formatDate, formatPrice, calculateEqualSplit, printPdfReceipt } from '../../utils/helpers';
-import QRCodeDisplay from '../../components/QRCodeDisplay/QRCodeDisplay';
+import { useEvents } from '../context/EventContext';
+import { useAuth } from '../context/AuthContext';
+import { formatDate, formatPrice, calculateEqualSplit, printPdfReceipt } from '../utils/helpers';
+import QRCodeDisplay from '../components/QRCodeDisplay';
 
 export default function GroupBooking() {
   const { id } = useParams();
@@ -50,10 +49,6 @@ export default function GroupBooking() {
   const [splitMode, setSplitMode] = useState('equal');
   const [customShares, setCustomShares] = useState({});
 
-  // Promo code
-  const [promoCode, setPromoCode] = useState('');
-  const [discountAmount, setDiscountAmount] = useState(0);
-
   // Payment states
   const [transactionRef, setTransactionRef] = useState('');
   const [isVerifying, setIsVerifying] = useState(false);
@@ -62,7 +57,7 @@ export default function GroupBooking() {
   // Calculations
   const baseTotal = (selectedTier.price || 0) * groupSize;
   const platformFee = baseTotal > 0 ? 25 : 0; // Combined platform fee for group
-  const totalAmount = Math.max(0, baseTotal + platformFee - discountAmount);
+  const totalAmount = Math.max(0, baseTotal + platformFee);
 
   // Dynamic attendees array updater when group size changes
   useEffect(() => {
@@ -91,19 +86,6 @@ export default function GroupBooking() {
   const customTotal = attendees.reduce((sum, _, idx) => {
     return sum + Number(customShares[idx] || splitShares[idx]?.share || 0);
   }, 0);
-
-  // Promo code handler
-  const handleApplyPromo = (e) => {
-    e.preventDefault();
-    const code = promoCode.trim().toUpperCase();
-    if (code === 'STUDENT50' || code === 'GROUPSQUAD') {
-      const disc = Math.min(100, baseTotal);
-      setDiscountAmount(disc);
-      showToast('Group discount applied: ₹100 OFF 🎉', 'success');
-    } else {
-      showToast('Invalid code. Try "GROUPSQUAD" or "STUDENT50"', 'error');
-    }
-  };
 
   const handleUpdateAttendee = (index, field, value) => {
     const updated = [...attendees];
@@ -401,30 +383,6 @@ export default function GroupBooking() {
 
               {/* Right Column: Bill Breakdown */}
               <div>
-                {/* Coupon Code */}
-                <div className="card" style={{ marginBottom: '20px' }}>
-                  <h4 style={{ fontSize: '0.92rem', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <Tag size={15} color="var(--accent-gold)" />
-                    <span>Group Promo Voucher</span>
-                  </h4>
-                  <form onSubmit={handleApplyPromo} style={{ display: 'flex', gap: '8px' }}>
-                    <input
-                      type="text"
-                      className="form-input"
-                      placeholder="Enter GROUPSQUAD"
-                      value={promoCode}
-                      onChange={(e) => setPromoCode(e.target.value)}
-                      style={{ textTransform: 'uppercase', fontSize: '0.85rem' }}
-                    />
-                    <button type="submit" className="btn btn-outline btn-sm">
-                      Apply
-                    </button>
-                  </form>
-                  <small style={{ color: 'var(--text-muted)', fontSize: '0.78rem', marginTop: '6px', display: 'block' }}>
-                    Try: <code style={{ color: 'var(--primary-teal-light)' }}>GROUPSQUAD</code> for ₹100 OFF
-                  </small>
-                </div>
-
                 {/* Total Bill Card */}
                 <div className="card">
                   <h3 style={{ fontSize: '1.1rem', marginBottom: '16px' }}>Consolidated Bill</h3>
@@ -438,12 +396,6 @@ export default function GroupBooking() {
                       <span style={{ color: 'var(--text-secondary)' }}>Group Booking Fee</span>
                       <span>{formatPrice(platformFee)}</span>
                     </div>
-                    {discountAmount > 0 && (
-                      <div style={{ display: 'flex', justifyContent: 'space-between', color: '#10b981', fontWeight: 700 }}>
-                        <span>Group Coupon Discount</span>
-                        <span>-{formatPrice(discountAmount)}</span>
-                      </div>
-                    )}
                     <hr style={{ border: 'none', borderTop: '1px solid var(--border-color)' }} />
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1.2rem', fontWeight: 800 }}>
                       <span>Total Bill</span>

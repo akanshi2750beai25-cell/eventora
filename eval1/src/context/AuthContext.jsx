@@ -1,14 +1,30 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { mockUsers } from '../data/mockUsers';
+import { mockUsers, FACULTY_ADMIN_EMAIL } from '../data/mockUsers';
 
 const AuthContext = createContext();
 
+const AUTHORIZED_FACULTY_EMAILS = [
+  FACULTY_ADMIN_EMAIL.toLowerCase(),
+  'akanshi.cse@eventora.edu',
+  'akanshi@eventora.edu'
+];
+
+function isAuthorizedFacultyEmail(email) {
+  const clean = (email || '').trim().toLowerCase();
+  return AUTHORIZED_FACULTY_EMAILS.includes(clean) || clean.startsWith('akanshi@');
+}
+
 export function AuthProvider({ children }) {
-  // Check if logged-in user exists in localStorage
+  // Load saved user from localStorage or default to first student account
   const [user, setUser] = useState(() => {
     try {
       const savedUser = localStorage.getItem('eventora_auth_user');
-      return savedUser ? JSON.parse(savedUser) : mockUsers[0]; // Default to Student Demo user for instant viva experience
+      if (!savedUser) return mockUsers[0];
+      const parsed = JSON.parse(savedUser);
+      if (parsed && isAuthorizedFacultyEmail(parsed.email)) {
+        return { ...parsed, role: 'admin', isAuthorizedFaculty: true };
+      }
+      return parsed;
     } catch {
       return mockUsers[0];
     }
@@ -26,13 +42,32 @@ export function AuthProvider({ children }) {
     }
   }, [user]);
 
+  // Only the authorized Faculty Admin (Akanshi) gets admin & host privileges
+  const isFacultyAdmin =
+    Boolean(user) &&
+    user.role === 'admin' &&
+    isAuthorizedFacultyEmail(user.email);
+
   /**
-   * User login function
+   * Login function:
+   * Only Akanshi's authorized faculty email logs in as Faculty Admin.
+   * All other users log in as Student.
    */
-  const login = (email, password, role = 'student') => {
-    // Check against mock users
+  const login = (email) => {
+    const cleanEmail = (email || '').trim().toLowerCase();
+    const facultyProfile = mockUsers.find((u) => u.role === 'admin');
+
+    if (isAuthorizedFacultyEmail(cleanEmail)) {
+      const adminUser = {
+        ...facultyProfile,
+        email: cleanEmail
+      };
+      setUser(adminUser);
+      return { success: true, user: adminUser };
+    }
+
     const matched = mockUsers.find(
-      (u) => u.email.toLowerCase() === email.toLowerCase()
+      (u) => u.email.toLowerCase() === cleanEmail && u.role === 'student'
     );
 
     if (matched) {
@@ -40,59 +75,53 @@ export function AuthProvider({ children }) {
       return { success: true, user: matched };
     }
 
-    // Dynamic mock user creation if not found
-    const newUser = {
+    const studentUser = {
       id: `user-${Date.now()}`,
-      name: email.split('@')[0].replace('.', ' '),
-      email,
-      role: role || 'student',
-      college: 'University Campus',
+      name: cleanEmail.split('@')[0].replace('.', ' ') || 'Student',
+      email: cleanEmail,
+      role: 'student',
+      isAuthorizedFaculty: false,
+      college: 'Chitkara University',
       department: 'Computer Science & Engineering',
       rollNo: `2026-CSE-${Math.floor(100 + Math.random() * 900)}`,
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
+      avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80',
       interests: ['Technology', 'Music', 'Workshops']
     };
 
-    setUser(newUser);
-    return { success: true, user: newUser };
+    setUser(studentUser);
+    return { success: true, user: studentUser };
   };
 
   /**
-   * 1-Click Demo Login for Quick Viva Demonstrations
-   */
-  const quickLogin = (roleType) => {
-    const found = mockUsers.find((u) => u.role === roleType) || mockUsers[0];
-    setUser(found);
-    return found;
-  };
-
-  /**
-   * Register new student / organizer
+   * Register new student (always assigned 'student' role)
    */
   const register = (userData) => {
-    const newUser = {
+    const newStudent = {
       id: `user-${Date.now()}`,
       ...userData,
+      role: 'student',
+      isAuthorizedFaculty: false,
       avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80',
       interests: userData.interests || ['Technology', 'Music']
     };
-    setUser(newUser);
-    return { success: true, user: newUser };
+    setUser(newStudent);
+    return { success: true, user: newStudent };
   };
 
   /**
-   * Update Profile info
+   * Update profile info (keeps role & faculty flag safe)
    */
   const updateProfile = (updatedFields) => {
-    setUser((prev) => ({
-      ...prev,
-      ...updatedFields
-    }));
+    setUser((prev) => {
+      if (!prev) return prev;
+      const { role: _ignoreRole, isAuthorizedFaculty: _ignoreFlag, ...safeFields } = updatedFields;
+      return {
+        ...prev,
+        ...safeFields
+      };
+    });
   };
 
-  /**
-   * User logout
-   */
   const logout = () => {
     setUser(null);
   };
@@ -103,9 +132,9 @@ export function AuthProvider({ children }) {
         user,
         isAuthenticated: !!user,
         role: user?.role || 'guest',
+        isFacultyAdmin,
         login,
         register,
-        quickLogin,
         logout,
         updateProfile
       }}

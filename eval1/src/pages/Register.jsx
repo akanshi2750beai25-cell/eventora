@@ -1,12 +1,11 @@
-import './Register.css';
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { 
   Sparkles, Mail, Lock, User, GraduationCap, 
   ArrowRight, CheckCircle2 
 } from 'lucide-react';
-import { useAuth } from '../../context/AuthContext';
-import { useEvents } from '../../context/EventContext';
+import { useAuth } from '../context/AuthContext';
+import { useEvents } from '../context/EventContext';
 
 export default function Register() {
   const { register } = useAuth();
@@ -53,7 +52,7 @@ export default function Register() {
       rollNo: formData.rollNo || `2026-CSE-${Math.floor(100 + Math.random() * 900)}`,
       department: formData.department,
       college: formData.college,
-      role: formData.role
+      role: 'student'
     });
 
     showToast('Registration successful! Welcome to Eventora 🎉', 'success');
@@ -125,30 +124,15 @@ export default function Register() {
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '14px' }}>
-              <div className="form-group">
-                <label className="form-label">Department / Major</label>
-                <input
-                  type="text"
-                  name="department"
-                  className="form-input"
-                  value={formData.department}
-                  onChange={handleChange}
-                />
-              </div>
-
-              <div className="form-group">
-                <label className="form-label">Account Role</label>
-                <select
-                  name="role"
-                  className="form-select"
-                  value={formData.role}
-                  onChange={handleChange}
-                >
-                  <option value="student">Student Attendee</option>
-                  <option value="organizer">Club Organizer</option>
-                </select>
-              </div>
+            <div className="form-group">
+              <label className="form-label">Department / Major</label>
+              <input
+                type="text"
+                name="department"
+                className="form-input"
+                value={formData.department}
+                onChange={handleChange}
+              />
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', marginBottom: '24px' }}>

@@ -1,9 +1,8 @@
-import './Wishlist.css';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, Trash2, ArrowRight } from 'lucide-react';
-import { useEvents } from '../../context/EventContext';
-import EventCard from '../../components/EventCard/EventCard';
+import { useEvents } from '../context/EventContext';
+import EventCard from '../components/EventCard';
 
 export default function Wishlist() {
   const { wishlist, events, toggleWishlist } = useEvents();
