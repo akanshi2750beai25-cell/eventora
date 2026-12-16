@@ -1,9 +1,8 @@
-import './Ticket.css';
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Ticket as TicketIcon, ArrowLeft, ArrowRight } from 'lucide-react';
-import { useEvents } from '../../context/EventContext';
-import DigitalTicket from '../../components/DigitalTicket/DigitalTicket';
+import { useEvents } from '../context/EventContext';
+import DigitalTicket from '../components/DigitalTicket';
 
 export default function Ticket() {
   const { id } = useParams();

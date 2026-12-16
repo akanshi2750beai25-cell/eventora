@@ -1,4 +1,3 @@
-import './About.css';
 import React from 'react';
 import { 
   Sparkles, Code, GraduationCap, ShieldCheck, 
@@ -10,15 +9,16 @@ export default function About() {
     { name: 'HTML5 Semantic Markup', desc: 'Accessible document structure with semantic header, nav, main, section, article, and footer elements.' },
     { name: 'CSS3 & Design Tokens', desc: 'CSS Box Model, Flexbox, Grid, custom properties (CSS variables), Dark/Light theme, and micro-animations.' },
     { name: 'JavaScript ES6+', desc: 'Modern arrow functions, destructuring, spread/rest syntax, async/await, and Promises in event service.' },
-    { name: 'React 18 & Custom Hooks', desc: 'useState, useEffect for countdowns, useRef for autofocus, useMemo for filtering, useLocalStorage hook.' },
-    { name: 'React Router v6', desc: 'Dynamic routing (/event/:id, /booking/:id, /ticket/:id), nested paths, and ProtectedRoute guards.' },
-    { name: 'AI & ML Rule-Based Engine', desc: 'Rule-based recommendation engine scoring events on user favorite categories, ratings, and budgets.' }
+    { name: 'React & Hooks', desc: 'Beginner-friendly components using useState, useEffect, useMemo, Context API, and localStorage.' },
+    { name: 'React Router', desc: 'Simple client-side routing (/explore, /categories, /event/:id, /booking/:id) with ProtectedRoute for Faculty Admin.' },
+    { name: 'Testing & Production Build', desc: 'Vitest + React Testing Library unit/UI tests, React.lazy code splitting, and Vite production build.' }
   ];
 
   const teamMembers = [
-    { name: 'Akanshi Gupta', role: 'Team Lead & Full Stack Developer', branch: 'B.E. CSE (AI & ML)' },
-    { name: 'Project Collaborator', role: 'UI/UX & Component Architecture', branch: 'B.E. CSE (AI & ML)' },
-    { name: 'Project Collaborator', role: 'State Management & Algorithm Design', branch: 'B.E. CSE (AI & ML)' }
+    { name: 'Akanshi', role: 'App Routing, Navbar, Footer, Theme, Home & Create Event', branch: 'B.E. CSE (AI & ML)' },
+    { name: 'Mridul', role: 'Explore Events, Categories, Search/Filters, Event Details & Wishlist', branch: 'B.E. CSE (AI & ML)' },
+    { name: 'Priyanshi', role: 'Login, Register, Individual & Group Booking & Bill Splitting', branch: 'B.E. CSE (AI & ML)' },
+    { name: 'Kuvum', role: 'Profile, My Bookings, Digital QR Tickets & Organizer Gate Scanner', branch: 'B.E. CSE (AI & ML)' }
   ];
 
   return (
