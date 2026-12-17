@@ -1,7 +1,6 @@
-import './SearchBar.css';
 import React, { useRef } from 'react';
 import { Search, MapPin, Grid, X } from 'lucide-react';
-import { categories } from '../../data/categoriesData';
+import { categories } from '../data/categoriesData';
 
 export default function SearchBar({
   searchTerm = '',

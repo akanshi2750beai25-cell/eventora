@@ -1,4 +1,3 @@
-import './NotFound.css';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Compass, Home, Search, ArrowRight } from 'lucide-react';
