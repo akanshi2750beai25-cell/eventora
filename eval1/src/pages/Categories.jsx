@@ -1,12 +1,13 @@
-import './Categories.css';
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Layers, ArrowRight, Sparkles } from 'lucide-react';
-import { categories } from '../../data/categoriesData';
-import { useEvents } from '../../context/EventContext';
+import { Layers, ArrowRight, Plus, ShieldCheck } from 'lucide-react';
+import { categories } from '../data/categoriesData';
+import { useEvents } from '../context/EventContext';
+import { useAuth } from '../context/AuthContext';
 
 export default function Categories() {
   const { events } = useEvents();
+  const { isFacultyAdmin } = useAuth();
 
   return (
     <div className="section-py">
@@ -15,12 +16,26 @@ export default function Categories() {
         <div className="section-title-wrap">
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
             <Layers size={18} color="var(--primary-teal-light)" />
-            <span className="section-eyebrow">Explore Topics & Domains</span>
+            <span className="section-eyebrow">Events & Categories</span>
           </div>
-          <h1 className="section-title">Campus Event Categories</h1>
+          <h1 className="section-title">Campus Events & Categories</h1>
           <p className="section-subtitle">
-            Find the right community, fest, or learning symposium that fits your passion.
+            Browse campus events by category and find the right fest, workshop, or competition for you.
           </p>
+
+          {/* Faculty-Only Host Event Action (merged into Events section) */}
+          {isFacultyAdmin && (
+            <div style={{ marginTop: '20px', display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
+              <Link to="/create-event" className="btn btn-primary">
+                <Plus size={16} />
+                <span>Host / Create New Event</span>
+              </Link>
+              <Link to="/admin/dashboard" className="btn btn-outline">
+                <ShieldCheck size={16} />
+                <span>Manage & Approve Events</span>
+              </Link>
+            </div>
+          )}
         </div>
 
         {/* Categories Grid */}

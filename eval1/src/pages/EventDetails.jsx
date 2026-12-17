@@ -1,23 +1,24 @@
-import './EventDetails.css';
 import React, { useState, useMemo } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { 
   Calendar, Clock, MapPin, Users, Heart, Share2, 
   ShieldCheck, Star, Sparkles, ArrowRight, CheckCircle2, 
-  Ticket, MessageSquare, Send 
+  Ticket, MessageSquare, Send, Edit3, Tag, AlertCircle 
 } from 'lucide-react';
-import { useEvents } from '../../context/EventContext';
-import { useAuth } from '../../context/AuthContext';
-import { formatDate, formatPrice } from '../../utils/helpers';
-import Countdown from '../../components/Countdown/Countdown';
-import Rating from '../../components/Rating/Rating';
-import EventCard from '../../components/EventCard/EventCard';
+import { useEvents } from '../context/EventContext';
+import { useAuth } from '../context/AuthContext';
+import { formatDate, formatPrice } from '../utils/helpers';
+import Countdown from '../components/Countdown';
+import Rating from '../components/Rating';
+import EventCard from '../components/EventCard';
+
+const FALLBACK_POSTER = 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=80';
 
 export default function EventDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { events, wishlist, toggleWishlist, reviews, addReview, showToast } = useEvents();
-  const { user } = useAuth();
+  const { user, isFacultyAdmin } = useAuth();
 
   // Find current event
   const event = events.find((e) => e.id === id) || events[0];
@@ -88,12 +89,16 @@ export default function EventDetails() {
             {/* Banner Image */}
             <div style={{ position: 'relative', borderRadius: 'var(--radius-xl)', overflow: 'hidden', height: '380px', boxShadow: 'var(--shadow-lg)' }}>
               <img
-                src={event.image}
+                src={event.image || FALLBACK_POSTER}
                 alt={event.title}
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                onError={(e) => { e.target.src = FALLBACK_POSTER; }}
               />
-              <div style={{ position: 'absolute', top: '16px', left: '16px', display: 'flex', gap: '8px' }}>
+              <div style={{ position: 'absolute', top: '16px', left: '16px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                 <span className="badge">{event.category}</span>
+                <span className="badge" style={{ background: '#10b981', color: '#ffffff', fontWeight: 700 }}>
+                  ● {event.status || 'Upcoming'}
+                </span>
                 {event.isTrending && <span className="badge badge-trending">🔥 Trending</span>}
                 {event.price === 0 && <span className="badge badge-free">🎉 Free Pass</span>}
               </div>
@@ -108,7 +113,18 @@ export default function EventDetails() {
                   <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>({event.reviewsCount || 0} reviews)</span>
                 </div>
 
-                <div style={{ display: 'flex', gap: '8px' }}>
+                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                  {isFacultyAdmin && (
+                    <Link
+                      to={`/edit-event/${event.id}`}
+                      className="btn btn-outline btn-sm"
+                      title="Edit this event"
+                      style={{ display: 'flex', alignItems: 'center', gap: '4px' }}
+                    >
+                      <Edit3 size={14} />
+                      <span>Edit</span>
+                    </Link>
+                  )}
                   <button
                     type="button"
                     className={`btn btn-outline btn-sm ${isFav ? 'active' : ''}`}
@@ -159,7 +175,9 @@ export default function EventDetails() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
                 <div>
                   <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase', display: 'block' }}>Starting At</span>
-                  <span style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--primary-teal-light)' }}>{formatPrice(event.price)}</span>
+                  <span style={{ fontSize: '1.6rem', fontWeight: 800, color: event.price === 0 ? '#10b981' : 'var(--primary-teal-light)' }}>
+                    {event.price === 0 ? 'FREE' : formatPrice(event.price)}
+                  </span>
                 </div>
 
                 <div style={{ display: 'flex', gap: '10px', flex: 1, flexWrap: 'wrap' }}>
@@ -170,7 +188,7 @@ export default function EventDetails() {
                     disabled={event.availableSeats === 0}
                   >
                     <Ticket size={18} />
-                    <span>{event.availableSeats === 0 ? 'Sold Out' : 'Book Pass'}</span>
+                    <span>{event.availableSeats === 0 ? 'Sold Out' : event.price === 0 ? 'Register Free' : 'Book Pass'}</span>
                   </button>
 
                   <button

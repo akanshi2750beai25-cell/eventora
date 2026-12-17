@@ -1,14 +1,16 @@
-import './EventCard.css';
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Calendar, Clock, MapPin, Heart, Star, Users, ArrowRight } from 'lucide-react';
-import { useEvents } from '../../context/EventContext';
-import { formatPrice, formatDate } from '../../utils/helpers';
+import { Calendar, Clock, MapPin, Heart, Star, Users, ArrowRight, Tag, ShieldCheck } from 'lucide-react';
+import { useEvents } from '../context/EventContext';
+import { formatPrice, formatDate } from '../utils/helpers';
 
-export default function EventCard({ event, layout = 'grid' }) {
+const FALLBACK_POSTER = 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=80';
+
+function EventCard({ event, layout = 'grid' }) {
   const { toggleWishlist, isWishlisted } = useEvents();
   const navigate = useNavigate();
   const isFav = isWishlisted(event.id);
+  const [imageSrc, setImageSrc] = useState(event.image || FALLBACK_POSTER);
 
   const handleFavoriteClick = (e) => {
     e.preventDefault();
@@ -22,15 +24,18 @@ export default function EventCard({ event, layout = 'grid' }) {
     navigate(`/booking/${event.id}`);
   };
 
+  const isSoldOut = event.availableSeats !== undefined && event.availableSeats <= 0;
+
   return (
-    <article className="event-card animate-fade-in" aria-label={event.title}>
+    <article className={`event-card ${layout === 'list' ? 'event-card-list' : ''} animate-fade-in`} aria-label={event.title}>
       {/* Media Thumbnail */}
       <div className="event-card-media">
         <img
-          src={event.image}
+          src={imageSrc}
           alt={event.title}
           className="event-card-img"
           loading="lazy"
+          onError={() => setImageSrc(FALLBACK_POSTER)}
         />
         
         {/* Floating Badges */}
@@ -39,9 +44,11 @@ export default function EventCard({ event, layout = 'grid' }) {
           {event.isTrending && (
             <span className="badge badge-trending">🔥 Trending</span>
           )}
-          {event.price === 0 && (
-            <span className="badge badge-free">🎉 Free</span>
-          )}
+          {event.price === 0 ? (
+            <span className="badge badge-free" style={{ background: '#10b981', color: '#ffffff', fontWeight: 800 }}>
+              FREE
+            </span>
+          ) : null}
         </div>
 
         {/* Favorite Heart Button */}
@@ -91,9 +98,11 @@ export default function EventCard({ event, layout = 'grid' }) {
             <span style={{ color: 'var(--text-muted)' }}>({event.reviewsCount || 0})</span>
           </div>
           
-          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: event.availableSeats < 25 ? 'var(--accent-rose)' : 'var(--text-secondary)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', color: isSoldOut ? 'var(--accent-rose)' : event.availableSeats < 30 ? 'var(--accent-rose)' : 'var(--text-secondary)' }}>
             <Users size={14} />
-            <span>{event.availableSeats} seats left</span>
+            <span style={{ fontWeight: isSoldOut ? 700 : 500 }}>
+              {isSoldOut ? 'Sold Out' : `${event.availableSeats} seats left`}
+            </span>
           </div>
         </div>
 
@@ -101,7 +110,9 @@ export default function EventCard({ event, layout = 'grid' }) {
         <div className="event-card-footer">
           <div className="event-card-price">
             <span className="event-card-price-label">Price per person</span>
-            <span className="event-card-price-val">{formatPrice(event.price)}</span>
+            <span className="event-card-price-val" style={{ color: event.price === 0 ? '#10b981' : 'var(--text-primary)' }}>
+              {event.price === 0 ? 'FREE' : formatPrice(event.price)}
+            </span>
           </div>
 
           <div style={{ display: 'flex', gap: '8px' }}>
@@ -110,11 +121,11 @@ export default function EventCard({ event, layout = 'grid' }) {
             </Link>
             <button
               onClick={handleBookClick}
-              className="btn btn-primary btn-sm"
-              disabled={event.availableSeats === 0}
+              className={`btn btn-sm ${isSoldOut ? 'btn-ghost' : 'btn-primary'}`}
+              disabled={isSoldOut}
             >
-              {event.availableSeats === 0 ? 'Sold Out' : 'Book'}
-              <ArrowRight size={14} />
+              {isSoldOut ? 'Full' : 'Book'}
+              {!isSoldOut && <ArrowRight size={14} />}
             </button>
           </div>
         </div>
@@ -122,3 +133,5 @@ export default function EventCard({ event, layout = 'grid' }) {
     </article>
   );
 }
+
+export default React.memo(EventCard);

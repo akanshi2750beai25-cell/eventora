@@ -911,5 +911,1335 @@ export const initialEvents = [
     isTrending: false,
     isFeatured: false,
     tags: ["Wellness", "Mental Health", "Yoga", "Free", "Mindfulness"]
+  },
+// ── ADDITIONAL 32 REALISTIC EVENTS (evt-23 to evt-54) ─────────────────────────
+  {
+    id: "evt-23",
+    title: "CodeSprint 2026 — Inter-College Competitive Programming Contest",
+    category: "Technology",
+    date: "2026-11-20",
+    time: "02:00 PM",
+    venue: "Computing Labs 1 & 2, Block C",
+    city: "Mohali",
+    price: 0,
+    rating: 4.9,
+    reviewsCount: 156,
+    image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=80",
+    description: "Test your algorithmic problem solving across 6 rigorous challenge problems. Hosted on HackerRank with live campus leaderboard, editorial breakdown, and cash prizes.",
+    highlights: [
+      "HackerRank Platform Testing",
+      "Live Dynamic Campus Leaderboard",
+      "Editorial & Solution Walkthrough",
+      "Prize Pool of ₹50,000 for Top Rankers"
+    ],
+    agenda: [
+      { time: "02:00 PM", title: "Check-in & Environment Test" },
+      { time: "02:30 PM", title: "Contest Starts (3 Hours Non-Stop)" },
+      { time: "05:30 PM", title: "Solutions Review & Prize Distribution" }
+    ],
+    organizer: {
+      name: "Coding Ninjas Campus Chapter",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      contact: "codesprint@eventora.edu"
+    },
+    totalSeats: 200,
+    availableSeats: 38,
+    ticketTiers: [
+      { id: "tier-free", name: "Contestant Seat", price: 0, perks: "Platform contest access & certificate" }
+    ],
+    isTrending: true,
+    isFeatured: true,
+    tags: ["Coding", "Competitive Programming", "Algorithms", "Free", "Tech"]
+  },
+  {
+    id: "evt-24",
+    title: "DevCon India 2026: DevOps, Cloud Native & Kubernetes Summit",
+    category: "Technology",
+    date: "2026-12-02",
+    time: "10:00 AM",
+    venue: "Auditorium Hall B, Tech Enclave",
+    city: "Bengaluru",
+    price: 299,
+    rating: 4.8,
+    reviewsCount: 112,
+    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80",
+    description: "Learn production microservice deployments, Docker containerization, CI/CD automation with GitHub Actions, and Kubernetes cluster management directly from senior cloud architects.",
+    highlights: [
+      "Live Multi-Region Kubernetes Cluster Deployment",
+      "Hands-on Docker Containerization Lab",
+      "Free Cloud Computing Credits ($100)",
+      "DevOps Career Mentorship Track"
+    ],
+    agenda: [
+      { time: "10:00 AM", title: "Keynote: The Modern Cloud-Native Stack" },
+      { time: "11:30 AM", title: "Kubernetes in Production: Zero-Downtime Deploys" },
+      { time: "02:00 PM", title: "Hands-on Workshop: Automated CI/CD Pipelines" },
+      { time: "04:30 PM", title: "Ask Me Anything: DevOps Architect Careers" }
+    ],
+    organizer: {
+      name: "CNCF Student Community",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      contact: "devcon@eventora.edu"
+    },
+    totalSeats: 300,
+    availableSeats: 82,
+    ticketTiers: [
+      { id: "tier-std", name: "Student Delegate Pass", price: 299, perks: "Full conference access + Cloud Credits" },
+      { id: "tier-vip", name: "VIP Hands-on Lab Pass", price: 599, perks: "Priority seating + Lab environments + Swag" }
+    ],
+    isTrending: true,
+    isFeatured: false,
+    tags: ["DevOps", "Cloud", "Kubernetes", "Docker", "Tech"]
+  },
+  {
+    id: "evt-25",
+    title: "PromptCraft: Generative AI, LLMs & AI Agents Intensive",
+    category: "Technology",
+    date: "2026-11-28",
+    time: "11:00 AM",
+    venue: "AI & Data Science Center, Block 7",
+    city: "Chandigarh",
+    price: 149,
+    rating: 4.9,
+    reviewsCount: 130,
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80",
+    description: "Master advanced prompt engineering, Retrieval-Augmented Generation (RAG), vector databases, and multi-agent coordination frameworks using open-source tools.",
+    highlights: [
+      "Building RAG Pipelines with LangChain & LlamaIndex",
+      "Fine-Tuning Local Open-Source Models",
+      "Deploying Autonomous Reasoning Agents",
+      "Curated AI Toolkit & Cheat Sheets"
+    ],
+    agenda: [
+      { time: "11:00 AM", title: "Foundations of LLM Architecture & Reasoning" },
+      { time: "12:30 PM", title: "Vector Databases & Semantic Embeddings Lab" },
+      { time: "02:30 PM", title: "Building Autonomous Agents with Tool Calling" },
+      { time: "04:00 PM", title: "Hack-a-Prompt Competition & Showcase" }
+    ],
+    organizer: {
+      name: "AI & Data Science Society",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      contact: "ai-society@eventora.edu"
+    },
+    totalSeats: 180,
+    availableSeats: 45,
+    ticketTiers: [
+      { id: "tier-std", name: "Workshop Pass", price: 149, perks: "Live coding access & certificate" }
+    ],
+    isTrending: true,
+    isFeatured: true,
+    tags: ["AI", "Generative AI", "LLM", "Prompt Engineering", "Python"]
+  },
+  {
+    id: "evt-26",
+    title: "RoboWars & Autonomous Drone Racing Championship",
+    category: "Technology",
+    date: "2026-12-10",
+    time: "09:00 AM",
+    venue: "Mechanical Robotics Arena & Courtyard",
+    city: "Chandigarh",
+    price: 199,
+    rating: 4.9,
+    reviewsCount: 184,
+    image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1000&q=80",
+    description: "The premier collegiate combat robotics and high-speed drone agility race. Witness custom 15kg and 30kg battlebots collide in a steel cage alongside FPV drone obstacle courses.",
+    highlights: [
+      "15kg & 30kg Combat Bot Arena Matches",
+      "High-Speed FPV Obstacle Drone Race",
+      "Prizes Worth ₹1,50,000",
+      "Interactive Maker & 3D Printing Booths"
+    ],
+    agenda: [
+      { time: "09:00 AM", title: "Safety Inspection & Drone Time Trials" },
+      { time: "11:30 AM", title: "RoboWars 15kg Featherweight Knockouts" },
+      { time: "02:30 PM", title: "FPV Drone Final Obstacle Chase" },
+      { time: "04:30 PM", title: "Heavyweight 30kg Grand Finale & Awards" }
+    ],
+    organizer: {
+      name: "Robotics & Mechatronics Society",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=200&q=80",
+      contact: "robowars@eventora.edu"
+    },
+    totalSeats: 450,
+    availableSeats: 110,
+    ticketTiers: [
+      { id: "tier-std", name: "Audience Arena Pass", price: 199, perks: "Front row cage seating & pit pass" },
+      { id: "tier-team", name: "Team Registration Pass", price: 699, perks: "Bot entry in tournament & technical kit" }
+    ],
+    isTrending: true,
+    isFeatured: true,
+    tags: ["Robotics", "Drones", "Hardware", "Competition", "Tech"]
+  },
+  {
+    id: "evt-27",
+    title: "CyberShield 2026: Red Team Capture The Flag (CTF)",
+    category: "Technology",
+    date: "2026-11-24",
+    time: "10:30 AM",
+    venue: "Information Security Lab, Block E",
+    city: "Delhi",
+    price: 0,
+    rating: 4.8,
+    reviewsCount: 145,
+    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1000&q=80",
+    description: "An intensive 24-hour jeopardy-style cybersecurity challenge covering web exploitation, reverse engineering, cryptography, digital forensics, and binary exploitation.",
+    highlights: [
+      "Real-world Penetration Testing Scenarios",
+      "Mentorship from Certified Ethical Hackers",
+      "Hall of Fame Badges & Bug Bounty Swag",
+      "Cybersecurity Hiring Partner Interviews"
+    ],
+    agenda: [
+      { time: "10:30 AM", title: "CTF Rules & Challenge Key Release" },
+      { time: "11:00 AM", title: "Hacking Begins (Jeopardy Mode)" },
+      { time: "05:00 PM", title: "Midway Hints & Live Scoreboard Freeze" },
+      { time: "08:00 PM", title: "Final Flag Submissions & Walkthrough" }
+    ],
+    organizer: {
+      name: "Cyber Defense & Ethical Hacking Guild",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      contact: "cybershield@eventora.edu"
+    },
+    totalSeats: 250,
+    availableSeats: 56,
+    ticketTiers: [
+      { id: "tier-free", name: "Individual Hacker Pass", price: 0, perks: "Access to CTF infrastructure & certificate" }
+    ],
+    isTrending: false,
+    isFeatured: false,
+    tags: ["Cybersecurity", "CTF", "Ethical Hacking", "Free", "Tech"]
+  },
+  {
+    id: "evt-28",
+    title: "BeatDrop 2026: Inter-University DJ War & Electronic Carnival",
+    category: "Music",
+    date: "2026-12-05",
+    time: "06:30 PM",
+    venue: "Open Air Amphitheatre, Campus Lake",
+    city: "Chandigarh",
+    price: 249,
+    rating: 4.9,
+    reviewsCount: 220,
+    image: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1000&q=80",
+    description: "Top student DJs and producers go head-to-head spinning EDM, progressive house, trap, and Bollywood remixes with concert laser lighting and sub-bass staging.",
+    highlights: [
+      "12 University DJs Battling Live",
+      "Concert Grade Laser & Pyrotechnic Effects",
+      "Food & Mocktail Stalls by Student Entrepreneurs",
+      "Guest Headliner DJ Performance"
+    ],
+    agenda: [
+      { time: "06:30 PM", title: "Gates Open & Opening Warm-Up Set" },
+      { time: "07:30 PM", title: "Round 1: 15-Minute EDM Face-offs" },
+      { time: "09:30 PM", title: "Final 3-DJ Mashup Showdown" },
+      { time: "10:30 PM", title: "Headliner Performance & Golden Mixer Award" }
+    ],
+    organizer: {
+      name: "Campus Music & Audio Engineering Club",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=200&q=80",
+      contact: "beatdrop@eventora.edu"
+    },
+    totalSeats: 600,
+    availableSeats: 135,
+    ticketTiers: [
+      { id: "tier-std", name: "Festival Pass", price: 249, perks: "Main arena entry + LED glow band" },
+      { id: "tier-vip", name: "VIP Stage Deck Pass", price: 499, perks: "Elevated stage deck + free mocktail" }
+    ],
+    isTrending: true,
+    isFeatured: true,
+    tags: ["Music", "EDM", "Concert", "DJ", "Nightlife"]
+  },
+  {
+    id: "evt-29",
+    title: "Swar Sandhya: Classical Sitar, Flute & Tabla Jugalbandi",
+    category: "Music",
+    date: "2026-11-26",
+    time: "06:00 PM",
+    venue: "Mini Auditorium, Humanities Block",
+    city: "Chandigarh",
+    price: 99,
+    rating: 4.8,
+    reviewsCount: 88,
+    image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1000&q=80",
+    description: "An evening of serene Indian classical ragas featuring student virtuosos and guest masters on sitar, bansuri, and tabla in an intimate acoustic setting.",
+    highlights: [
+      "Soulful Classical Ragas & Semi-Classical Thumri",
+      "Masterclass on Rhythm & Taal Systems",
+      "Acoustic Natural Reverb Architecture",
+      "Traditional High Tea Included"
+    ],
+    agenda: [
+      { time: "06:00 PM", title: "Welcome & Lamp Lighting Ceremony" },
+      { time: "06:30 PM", title: "Solo Sitar Raga Yaman Recital" },
+      { time: "07:45 PM", title: "Bansuri & Tabla Jugalbandi" },
+      { time: "09:00 PM", title: "Classical Artist Honor & Tea Fellowship" }
+    ],
+    organizer: {
+      name: "SPIC MACAY Student Chapter",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
+      contact: "classical@eventora.edu"
+    },
+    totalSeats: 220,
+    availableSeats: 72,
+    ticketTiers: [
+      { id: "tier-std", name: "General Admission", price: 99, perks: "Seating + Traditional tea and snacks" }
+    ],
+    isTrending: false,
+    isFeatured: false,
+    tags: ["Music", "Classical", "Instrumental", "Sitar", "Cultural"]
+  },
+  {
+    id: "evt-30",
+    title: "Battle of the Bands 2026: Heavy Metal to Indie Pop",
+    category: "Music",
+    date: "2026-12-14",
+    time: "05:30 PM",
+    venue: "Central Sports Grounds Stage",
+    city: "Mohali",
+    price: 199,
+    rating: 4.8,
+    reviewsCount: 195,
+    image: "https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=1000&q=80",
+    description: "16 collegiate rock bands compete across original songwriting, vocal range, drum solos, and stage presence for the golden guitar trophy.",
+    highlights: [
+      "16 Live Rock & Fusion Bands",
+      "Original Composition Showcase",
+      "Record Label Scouts in Attendance",
+      "Audience Favorite Choice Voting"
+    ],
+    agenda: [
+      { time: "05:30 PM", title: "Band Line-up Introductions" },
+      { time: "06:00 PM", title: "Preliminary Knockout Sets" },
+      { time: "08:30 PM", title: "Top 4 Head-to-Head Original Song Finals" },
+      { time: "10:00 PM", title: "Awards & Winner Encore Performance" }
+    ],
+    organizer: {
+      name: "Rock & Contemporary Music Society",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
+      contact: "rockbands@eventora.edu"
+    },
+    totalSeats: 800,
+    availableSeats: 210,
+    ticketTiers: [
+      { id: "tier-std", name: "Festival Entry", price: 199, perks: "Full grounds access + Voting token" }
+    ],
+    isTrending: true,
+    isFeatured: false,
+    tags: ["Music", "Rock", "Bands", "Live Concert", "College Fest"]
+  },
+  {
+    id: "evt-31",
+    title: "Campus Super League: 7-a-Side Floodlight Football Cup",
+    category: "Sports",
+    date: "2026-11-21",
+    time: "05:00 PM",
+    venue: "FIFA Grade Artificial Turf Arena",
+    city: "Chandigarh",
+    price: 99,
+    rating: 4.8,
+    reviewsCount: 167,
+    image: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1000&q=80",
+    description: "High-octane 7-a-side knockout football tournament under stadium floodlights. 24 departmental teams vying for campus glory, medals, and trophies.",
+    highlights: [
+      "24 Departmental Teams Competing",
+      "Professional Refereeing & Goal Line Replay",
+      "Live Match Commentary & Campus Stream",
+      "Man of the Match & Golden Boot Trophies"
+    ],
+    agenda: [
+      { time: "05:00 PM", title: "Round of 16 Matches" },
+      { time: "07:00 PM", title: "Quarter-Finals & Penalty Shootouts" },
+      { time: "08:30 PM", title: "Semi-Finals Under Stadium Lights" },
+      { time: "09:45 PM", title: "Grand Final & Championship Presentation" }
+    ],
+    organizer: {
+      name: "University Sports & Athletics Board",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      contact: "football@eventora.edu"
+    },
+    totalSeats: 400,
+    availableSeats: 90,
+    ticketTiers: [
+      { id: "tier-std", name: "Spectator Pass", price: 99, perks: "Bleacher seating + Energy drink coupon" }
+    ],
+    isTrending: true,
+    isFeatured: true,
+    tags: ["Sports", "Football", "Tournament", "Athletics", "Competition"]
+  },
+  {
+    id: "evt-32",
+    title: "SmashPoint 2026: Inter-College Badminton & Table Tennis Open",
+    category: "Sports",
+    date: "2026-11-29",
+    time: "09:00 AM",
+    venue: "Indoor Sports Complex, Courts 1-4",
+    city: "Mohali",
+    price: 149,
+    rating: 4.7,
+    reviewsCount: 92,
+    image: "https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=1000&q=80",
+    description: "Annual state collegiate racket sports open featuring Men's & Women's singles and doubles tournaments with Yonex certified shuttlecocks and Stiga tables.",
+    highlights: [
+      "Singles & Mixed Doubles Categories",
+      "Yonex Official Equipment Partners",
+      "Cash Prizes for Semi-Finalists & Champions",
+      "Physio Support & Energy Hydration Stations"
+    ],
+    agenda: [
+      { time: "09:00 AM", title: "Player Registration & Warm-up" },
+      { time: "10:00 AM", title: "Singles Knockout Brackets" },
+      { time: "02:00 PM", title: "Doubles & Mixed Pairs Matches" },
+      { time: "05:00 PM", title: "Championship Finals & Trophy Ceremony" }
+    ],
+    organizer: {
+      name: "Badminton & Table Tennis Student Association",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      contact: "smashpoint@eventora.edu"
+    },
+    totalSeats: 250,
+    availableSeats: 48,
+    ticketTiers: [
+      { id: "tier-std", name: "Player Registration", price: 149, perks: "Court entry + Match shuttles/balls + T-shirt" }
+    ],
+    isTrending: false,
+    isFeatured: false,
+    tags: ["Sports", "Badminton", "Table Tennis", "Fitness", "College Tournament"]
+  },
+  {
+    id: "evt-33",
+    title: "CrossFit & Functional Fitness Challenge by Cult Coaches",
+    category: "Sports",
+    date: "2026-12-06",
+    time: "07:30 AM",
+    venue: "Campus Track & Open Gym Field",
+    city: "Chandigarh",
+    price: 0,
+    rating: 4.8,
+    reviewsCount: 110,
+    image: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1000&q=80",
+    description: "Test your stamina, agility, and functional strength across obstacle runs, kettlebell circuits, tire flips, and push-up ladders led by celebrity fitness trainers.",
+    highlights: [
+      "Certified Crossfit Coaches Demonstrations",
+      "Body Fat & Fitness Assessment Station",
+      "Electrolyte Hydration & Protein Bars Provided",
+      "Top Fitness Performer Medals"
+    ],
+    agenda: [
+      { time: "07:30 AM", title: "Dynamic Mobility & Dynamic Warmup" },
+      { time: "08:15 AM", title: "Workout of the Day (WOD) Speed Circuit" },
+      { time: "09:30 AM", title: "Team Tug-of-War & Obstacle Dash" },
+      { time: "10:30 AM", title: "Cool-down, Protein Shakes & Recovery Tips" }
+    ],
+    organizer: {
+      name: "Youth Fitness & Athletics Society",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=200&q=80",
+      contact: "crossfit@eventora.edu"
+    },
+    totalSeats: 150,
+    availableSeats: 32,
+    ticketTiers: [
+      { id: "tier-free", name: "Fitness Participant Pass", price: 0, perks: "Workout entry + Protein bar + Certificate" }
+    ],
+    isTrending: false,
+    isFeatured: false,
+    tags: ["Fitness", "CrossFit", "Sports", "Free", "Health"]
+  },
+  {
+    id: "evt-34",
+    title: "GreenRun 2026: 10K & 5K Campus Marathon for Sustainability",
+    category: "Sports",
+    date: "2026-12-13",
+    time: "06:00 AM",
+    venue: "Main Gate Boulevard to Lakeside Loop",
+    city: "Chandigarh",
+    price: 149,
+    rating: 4.9,
+    reviewsCount: 230,
+    image: "https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?auto=format&fit=crop&w=1000&q=80",
+    description: "Run for cleaner air and green campuses! A scenic 5km fun-run and 10km chip-timed competitive run winding through lush university gardens and surrounding boulevards.",
+    highlights: [
+      "RFID Chip-Timed 10K & 5K Bib Numbers",
+      "Finisher Dri-Fit T-Shirt & Brass Medal",
+      "One Tree Planted for Every Runner Registered",
+      "Post-Run Breakfast Buffet & Refreshments"
+    ],
+    agenda: [
+      { time: "06:00 AM", title: "Bib Verification & Zumba Warmup" },
+      { time: "06:30 AM", title: "Flag-off: 10K Timed Marathon" },
+      { time: "07:00 AM", title: "Flag-off: 5K Green Fun Run" },
+      { time: "08:30 AM", title: "Medal Ceremony & Breakfast Gathering" }
+    ],
+    organizer: {
+      name: "Rotaract Club & Campus Green Council",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
+      contact: "greenrun@eventora.edu"
+    },
+    totalSeats: 500,
+    availableSeats: 125,
+    ticketTiers: [
+      { id: "tier-5k", name: "5K Fun Run Pass", price: 149, perks: "Dri-fit Tee + Medal + Breakfast" },
+      { id: "tier-10k", name: "10K Chip-Timed Pass", price: 249, perks: "Timed Bib + Tee + Finisher Trophy + Breakfast" }
+    ],
+    isTrending: true,
+    isFeatured: true,
+    tags: ["Marathon", "Running", "Sports", "Sustainability", "Fitness"]
+  },
+  {
+    id: "evt-35",
+    title: "National Mega Internship Fair 2026: 50+ Top Companies",
+    category: "Education",
+    date: "2026-11-27",
+    time: "09:30 AM",
+    venue: "Convention Center & Multi-Purpose Expo Hall",
+    city: "Chandigarh",
+    price: 0,
+    rating: 4.9,
+    reviewsCount: 310,
+    image: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1000&q=80",
+    description: "Direct on-campus and remote summer internship interviews across Software Engineering, Data Science, Product Management, UI/UX Design, and Digital Marketing.",
+    highlights: [
+      "50+ Participating Tech & FMCG Companies",
+      "On-the-Spot Summer Internship Offers",
+      "Resume Review Clinic by Senior Recruiters",
+      "Mock Technical & HR Interview Stalls"
+    ],
+    agenda: [
+      { time: "09:30 AM", title: "Registration Desk & Company Booth Opening" },
+      { time: "11:00 AM", title: "Round 1 Technical Screening Interviews" },
+      { time: "02:00 PM", title: "HR & Leadership Final Round Interviews" },
+      { time: "05:00 PM", title: "Offer Letter Handouts & Closing Note" }
+    ],
+    organizer: {
+      name: "Central Placement & Industry Relations Cell",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80",
+      contact: "internships@eventora.edu"
+    },
+    totalSeats: 600,
+    availableSeats: 180,
+    ticketTiers: [
+      { id: "tier-free", name: "Student Candidate Pass", price: 0, perks: "Access to all company booths & resume review" }
+    ],
+    isTrending: true,
+    isFeatured: true,
+    tags: ["Internships", "Careers", "Placement", "Jobs", "Free"]
+  },
+  {
+    id: "evt-36",
+    title: "System Design & DSA Masterclass for FAANG Placements",
+    category: "Education",
+    date: "2026-12-08",
+    time: "02:00 PM",
+    venue: "Lecture Hall Complex 3, Block F",
+    city: "Chandigarh",
+    price: 149,
+    rating: 4.9,
+    reviewsCount: 178,
+    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=80",
+    description: "Comprehensive 6-hour breakdown of high-frequency Data Structures, Graph algorithms, Dynamic Programming, and High-Level System Design (Rate Limiters, URL Shorteners, Video Streaming).",
+    highlights: [
+      "Taught by Ex-Google & Microsoft Engineers",
+      "Interactive Whiteboarding of Distributed Systems",
+      "Complete 150-Question Handpicked DSA Sheet",
+      "Mock System Design Video Recordings"
+    ],
+    agenda: [
+      { time: "02:00 PM", title: "Core Patterns in Dynamic Programming & Graphs" },
+      { time: "04:00 PM", title: "Scalability, Caching & Database Sharding" },
+      { time: "06:00 PM", title: "System Design Live Mock: TinyURL & Netflix" },
+      { time: "07:30 PM", title: "Q&A on Salary Negotiations & Resume Shortlisting" }
+    ],
+    organizer: {
+      name: "ACM Student Chapter & Algorithms Club",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      contact: "algorithms@eventora.edu"
+    },
+    totalSeats: 250,
+    availableSeats: 62,
+    ticketTiers: [
+      { id: "tier-std", name: "Student Workshop Pass", price: 149, perks: "6-hour session + Curated DSA Sheets" }
+    ],
+    isTrending: true,
+    isFeatured: false,
+    tags: ["DSA", "System Design", "Placements", "Coding", "Interviews"]
+  },
+  {
+    id: "evt-37",
+    title: "ResearchCon 2026: Undergraduate Engineering Research Symposium",
+    category: "Education",
+    date: "2026-12-15",
+    time: "10:00 AM",
+    venue: "Research & Development Center, Seminar Hall",
+    city: "Mohali",
+    price: 99,
+    rating: 4.8,
+    reviewsCount: 84,
+    image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1000&q=80",
+    description: "Undergraduate researchers present peer-reviewed papers, patents, and prototypes across AI, renewable energy, nanotechnology, and biomedical computing before IEEE evaluators.",
+    highlights: [
+      "IEEE Indexed Conference Proceedings",
+      "Best Research Paper Cash Award of ₹30,000",
+      "Poster Presentations & Hardware Demos",
+      "Keynote by Distinguished CS Professors"
+    ],
+    agenda: [
+      { time: "10:00 AM", title: "Inaugural Address & Keynote on Scholarly Publishing" },
+      { time: "11:30 AM", title: "Oral Presentation Track 1: AI & Robotics" },
+      { time: "02:00 PM", title: "Poster Exhibition & Prototype Evaluation" },
+      { time: "04:30 PM", title: "Best Paper Awards & IEEE Certificates" }
+    ],
+    organizer: {
+      name: "IEEE Student Branch & Research Society",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      contact: "researchcon@eventora.edu"
+    },
+    totalSeats: 200,
+    availableSeats: 55,
+    ticketTiers: [
+      { id: "tier-std", name: "Delegate Pass", price: 99, perks: "Conference kit + Proceedings PDF + Lunch" }
+    ],
+    isTrending: false,
+    isFeatured: false,
+    tags: ["Research", "IEEE", "Science", "Education", "Engineering"]
+  },
+  {
+    id: "evt-38",
+    title: "Civil Services & UPSC Conclave with Serving IAS & IPS Mentors",
+    category: "Education",
+    date: "2026-12-19",
+    time: "11:00 AM",
+    venue: "University Senate Hall",
+    city: "Delhi",
+    price: 0,
+    rating: 4.9,
+    reviewsCount: 260,
+    image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1000&q=80",
+    description: "Interactive guidance and strategy session with young serving civil servants on cracking UPSC CSE, mastering Optional subjects, current affairs revision, and interview preparation.",
+    highlights: [
+      "Fireside Chat with Young IAS/IPS Officers",
+      "Detailed 12-Month Preparation Roadmap",
+      "Booklist & Answer Writing Evaluation Workshop",
+      "Open Q&A for Student Aspirants"
+    ],
+    agenda: [
+      { time: "11:00 AM", title: "Prelims Strategy: Managing Negative Marking" },
+      { time: "12:30 PM", title: "Mains Answer Writing & Essay Masterclass" },
+      { time: "02:30 PM", title: "Panel: Work-Life as a District Magistrate & SP" },
+      { time: "04:00 PM", title: "Personal Doubt Clearing & Booklist Distribution" }
+    ],
+    organizer: {
+      name: "Public Administration Study Circle",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80",
+      contact: "upsc@eventora.edu"
+    },
+    totalSeats: 350,
+    availableSeats: 92,
+    ticketTiers: [
+      { id: "tier-free", name: "Aspirant Pass", price: 0, perks: "Auditorium seating + Roadmap booklet" }
+    ],
+    isTrending: true,
+    isFeatured: true,
+    tags: ["UPSC", "Civil Services", "Education", "Leadership", "Free"]
+  },
+  {
+    id: "evt-39",
+    title: "Mobile App Development with Flutter & React Native Hands-On",
+    category: "Workshops",
+    date: "2026-11-23",
+    time: "01:00 PM",
+    venue: "Software Engineering Lab 4",
+    city: "Chandigarh",
+    price: 199,
+    rating: 4.8,
+    reviewsCount: 115,
+    image: "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1000&q=80",
+    description: "Build and deploy a full cross-platform iOS and Android mobile app with responsive UI components, Firebase authentication, push notifications, and offline caching.",
+    highlights: [
+      "Build 1 Complete App From Scratch",
+      "Firebase & Supabase Integration",
+      "Publishing Guide for Play Store & App Store",
+      "Code Templates & GitHub Repos Provided"
+    ],
+    agenda: [
+      { time: "01:00 PM", title: "State Management & Responsive Layouts in Flutter" },
+      { time: "02:30 PM", title: "REST APIs & Local Storage with SQLite" },
+      { time: "04:00 PM", title: "Firebase Push Notifications & Auth" },
+      { time: "05:30 PM", title: "Building APKs & Play Store Release Pipeline" }
+    ],
+    organizer: {
+      name: "Google Developer Groups (GDG) On Campus",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      contact: "gdg@eventora.edu"
+    },
+    totalSeats: 140,
+    availableSeats: 36,
+    ticketTiers: [
+      { id: "tier-std", name: "Workshop Seat", price: 199, perks: "Lab machine + Starter code pack + Certificate" }
+    ],
+    isTrending: false,
+    isFeatured: false,
+    tags: ["Flutter", "Mobile", "React Native", "Apps", "Workshop"]
+  },
+  {
+    id: "evt-40",
+    title: "Drone Piloting, Aerial Photography & Avionics Workshop",
+    category: "Workshops",
+    date: "2026-12-04",
+    time: "10:00 AM",
+    venue: "Aerodynamics Lab & Open Flight Grounds",
+    city: "Mohali",
+    price: 299,
+    rating: 4.9,
+    reviewsCount: 140,
+    image: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1000&q=80",
+    description: "Learn quadcopter flight dynamics, telemetry systems, DGCA drone regulations, and take the controls for simulated and live quadcopter flights with 4K aerial photography.",
+    highlights: [
+      "Hands-on Quadcopter Flight Simulators",
+      "Live Flight Training with Certified Pilots",
+      "Aerial 4K Cinematography Techniques",
+      "DGCA Drone Pilot Certification Guidance"
+    ],
+    agenda: [
+      { time: "10:00 AM", title: "Aerodynamics of Multirotor Aircraft" },
+      { time: "11:30 AM", title: "Flight Controller Configuration (Betaflight)" },
+      { time: "01:30 PM", title: "Outdoor Ground Flight Maneuvers" },
+      { time: "03:30 PM", title: "Aerial Camera Gimbal Operation & 4K Filming" }
+    ],
+    organizer: {
+      name: "Aeronautics & Drone Technology Club",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      contact: "drones@eventora.edu"
+    },
+    totalSeats: 120,
+    availableSeats: 28,
+    ticketTiers: [
+      { id: "tier-std", name: "Cadet Flight Pass", price: 299, perks: "Flight trainer time + Drone pilot handbook" }
+    ],
+    isTrending: true,
+    isFeatured: true,
+    tags: ["Drones", "Aviation", "Cinematography", "Workshop", "Robotics"]
+  },
+  {
+    id: "evt-41",
+    title: "Algorithmic Trading & Financial Modeling with Python",
+    category: "Workshops",
+    date: "2026-12-11",
+    time: "02:30 PM",
+    venue: "FinTech Simulation Room, Management Block",
+    city: "Delhi",
+    price: 249,
+    rating: 4.8,
+    reviewsCount: 128,
+    image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1000&q=80",
+    description: "Learn quantitative trading strategies, backtesting using pandas and yfinance, risk management metrics (Sharpe ratio, drawdown), and automated broker API order execution.",
+    highlights: [
+      "Writing Automated Mean-Reversion & Momentum Bots",
+      "Backtesting Against 5 Years of NSE Stock Data",
+      "Zerodha & AngelOne API Integration Guide",
+      "Complete Python Jupyter Notebook Pack"
+    ],
+    agenda: [
+      { time: "02:30 PM", title: "Quantitative Finance Fundamentals" },
+      { time: "03:45 PM", title: "Building & Backtesting Strategies in Python" },
+      { time: "05:15 PM", title: "Risk Management & Portfolio Optimization" },
+      { time: "06:30 PM", title: "Live Paper Trading Bot Setup via WebSockets" }
+    ],
+    organizer: {
+      name: "Finance & Quantitative Trading Society",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80",
+      contact: "quant@eventora.edu"
+    },
+    totalSeats: 160,
+    availableSeats: 42,
+    ticketTiers: [
+      { id: "tier-std", name: "Workshop Seat", price: 249, perks: "Jupyter notebooks + Backtest scripts + Certificate" }
+    ],
+    isTrending: false,
+    isFeatured: false,
+    tags: ["FinTech", "Trading", "Python", "Finance", "Workshop"]
+  },
+  {
+    id: "evt-42",
+    title: "Digital Storytelling, Podcast Production & Screenwriting",
+    category: "Workshops",
+    date: "2026-12-17",
+    time: "03:00 PM",
+    venue: "Media & Audio Production Studio",
+    city: "Chandigarh",
+    price: 149,
+    rating: 4.8,
+    reviewsCount: 79,
+    image: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1000&q=80",
+    description: "Transform your ideas into gripping narrative scripts and high-production podcasts. Covers microphone acoustics, sound design with Audacity, narrative pacing, and Spotify publishing.",
+    highlights: [
+      "Hands-on Studio Recording with Shure SM7B",
+      "Sound Design & Audio Mastering Walkthrough",
+      "Publishing to Spotify, Apple Podcasts & YouTube",
+      "Script Doctoring Session for Student Writers"
+    ],
+    agenda: [
+      { time: "03:00 PM", title: "Story Hooks & Character Arc Development" },
+      { time: "04:15 PM", title: "Microphone Technique & Vocal Control" },
+      { time: "05:30 PM", title: "Live Episode Recording & Audio Mixing" },
+      { time: "06:45 PM", title: "Distribution, RSS Feeds & Monetization" }
+    ],
+    organizer: {
+      name: "Media, Film & Audio Broadcasting Society",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
+      contact: "podcasts@eventora.edu"
+    },
+    totalSeats: 100,
+    availableSeats: 29,
+    ticketTiers: [
+      { id: "tier-std", name: "Studio Pass", price: 149, perks: "Mic time + Raw audio files + Guidebook" }
+    ],
+    isTrending: false,
+    isFeatured: false,
+    tags: ["Podcasts", "Media", "Storytelling", "Audio", "Creative"]
+  },
+  {
+    id: "evt-43",
+    title: "Tarang 2026: Grand Annual Inter-College Cultural Fest",
+    category: "Cultural",
+    date: "2026-12-18",
+    time: "10:00 AM",
+    venue: "Main University Grounds & All Campus Auditoriums",
+    city: "Chandigarh",
+    price: 299,
+    rating: 5.0,
+    reviewsCount: 420,
+    image: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1000&q=80",
+    description: "The undisputed highlight of the university year! 3 days of non-stop music concerts, celebrity fashion walks, choreography battles, art bazaars, and food streets with 10,000+ attendees.",
+    highlights: [
+      "3 Days of Star Nights & Celebrity Artists",
+      "Over 40 Inter-College Competitive Events",
+      "Food Carnival with 50+ Gourmet Trucks",
+      "Cash Prizes Totaling Over ₹5,00,000"
+    ],
+    agenda: [
+      { time: "10:00 AM", title: "Day 1: Battle of Bands & Street Drama" },
+      { time: "06:00 PM", title: "Day 1 Star Night: Indie Pop Fusion" },
+      { time: "10:00 AM", title: "Day 2: Fashion Show & Dance Battles" },
+      { time: "06:30 PM", title: "Day 2 Star Night: Bollywood Celebrity Singer" },
+      { time: "07:00 PM", title: "Day 3 Grand EDM Finale & Laser Show" }
+    ],
+    organizer: {
+      name: "Student Welfare & Cultural Affairs Board",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      contact: "tarang@eventora.edu"
+    },
+    totalSeats: 1500,
+    availableSeats: 340,
+    ticketTiers: [
+      { id: "tier-3day", name: "3-Day All-Access Festival Pass", price: 299, perks: "Entry to all 3 star nights + competitions" },
+      { id: "tier-vip", name: "VIP Front Stage Pass", price: 699, perks: "Front barricade enclosure + Meet & Greet raffle" }
+    ],
+    isTrending: true,
+    isFeatured: true,
+    tags: ["Cultural Fest", "Star Night", "Music", "Dance", "Mega Event"]
+  },
+  {
+    id: "evt-44",
+    title: "StepUp 2026: National Western & Street Dance Championship",
+    category: "Cultural",
+    date: "2026-12-07",
+    time: "05:00 PM",
+    venue: "Main Auditorium, Block A",
+    city: "Chandigarh",
+    price: 199,
+    rating: 4.9,
+    reviewsCount: 165,
+    image: "https://images.unsplash.com/photo-1547153760-18fc86324498?auto=format&fit=crop&w=1000&q=80",
+    description: "Jaw-dropping choreography, popping, locking, breaking, and lyrical showcases as the finest collegiate dance troupes in India battle for the national crown.",
+    highlights: [
+      "Solo, Duet & Mega-Crew Showdowns",
+      "Judged by Renowned Bollywood Choreographers",
+      "Massive LED Backdrop & Pro Stage Lighting",
+      "Live Stream to Over 50,000 Viewers"
+    ],
+    agenda: [
+      { time: "05:00 PM", title: "Solo Street Dance Battles" },
+      { time: "06:30 PM", title: "Duet & Duo Choreography Showcases" },
+      { time: "08:00 PM", title: "Mega-Crew 20-Person Synchronized Round" },
+      { time: "09:30 PM", title: "Judges Showcase & Championship Trophy" }
+    ],
+    organizer: {
+      name: "Dance & Choreography Guild",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80",
+      contact: "stepup@eventora.edu"
+    },
+    totalSeats: 650,
+    availableSeats: 145,
+    ticketTiers: [
+      { id: "tier-std", name: "Audience Pass", price: 199, perks: "Auditorium seating + Voting rights" }
+    ],
+    isTrending: true,
+    isFeatured: false,
+    tags: ["Dance", "HipHop", "Choreography", "Cultural", "Competition"]
+  },
+  {
+    id: "evt-45",
+    title: "Drishyam 2026: National Photography Exhibition & Photo-Walk",
+    category: "Cultural",
+    date: "2026-11-22",
+    time: "08:30 AM",
+    venue: "Art Gallery & Old Heritage Campus Corridor",
+    city: "Jaipur",
+    price: 99,
+    rating: 4.8,
+    reviewsCount: 104,
+    image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1000&q=80",
+    description: "A sunrise street photo-walk through historic city bazaars followed by a curated gallery exhibition of framed student photographs judged by National Geographic contributors.",
+    highlights: [
+      "Sunrise Golden Hour Photo-Walk with Mentors",
+      "Curated Gallery Print Exhibition",
+      "Canon & Sony Gear Testing Booths",
+      "Best Portrait & Street Shots Awards"
+    ],
+    agenda: [
+      { time: "08:30 AM", title: "Photo-Walk Briefing & Theme Reveal" },
+      { time: "09:00 AM", title: "Field Shoot: Heritage Bazaars & Streets" },
+      { time: "01:30 PM", title: "Curation & Digital Frame Submissions" },
+      { time: "04:30 PM", title: "Gallery Opening & Awards Reception" }
+    ],
+    organizer: {
+      name: "Shutterbugs Photography Society",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      contact: "shutterbugs@eventora.edu"
+    },
+    totalSeats: 150,
+    availableSeats: 35,
+    ticketTiers: [
+      { id: "tier-std", name: "Photographer Pass", price: 99, perks: "Walk entry + Print submission + Gallery pass" }
+    ],
+    isTrending: false,
+    isFeatured: false,
+    tags: ["Photography", "Art", "Exhibition", "Photo-Walk", "Cultural"]
+  },
+  {
+    id: "evt-46",
+    title: "Jashn-e-Kavita: National Youth Poetry Slam & Open Mic Night",
+    category: "Cultural",
+    date: "2026-12-09",
+    time: "06:30 PM",
+    venue: "Courtyard Amphitheatre, Cafeteria Square",
+    city: "Delhi",
+    price: 0,
+    rating: 4.9,
+    reviewsCount: 150,
+    image: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1000&q=80",
+    description: "An intimate, candlelit evening celebrating Urdu poetry, Hindi shayaris, spoken word, and soulful monologues. Warm coffee, acoustic guitar interludes, and raw artistic expression.",
+    highlights: [
+      "25 Shortlisted Spoken Word Poets",
+      "Live Acoustic Guitar Accompaniment",
+      "Free Artisan Coffee & Cookies",
+      "Anthology Publication for Top 10 Poems"
+    ],
+    agenda: [
+      { time: "06:30 PM", title: "Acoustic Warmup & Welcome Shayari" },
+      { time: "07:00 PM", title: "Round 1: Spoken Word & Ghazal Recitations" },
+      { time: "08:30 PM", title: "Guest Poet Feature Performance" },
+      { time: "09:30 PM", title: "Open Mic Stage & Audience Applause Vote" }
+    ],
+    organizer: {
+      name: "Literary & Debating Society",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80",
+      contact: "poetry@eventora.edu"
+    },
+    totalSeats: 250,
+    availableSeats: 48,
+    ticketTiers: [
+      { id: "tier-free", name: "Audience & Poet Pass", price: 0, perks: "Free entry + Coffee & Cookies" }
+    ],
+    isTrending: false,
+    isFeatured: true,
+    tags: ["Poetry", "Open Mic", "Literature", "Free", "Cultural"]
+  },
+  {
+    id: "evt-47",
+    title: "GrowthHacker: Performance Marketing, SEO & Brand Strategy",
+    category: "Business",
+    date: "2026-11-25",
+    time: "02:00 PM",
+    venue: "MBA Seminar Hall, School of Business",
+    city: "Mohali",
+    price: 149,
+    rating: 4.8,
+    reviewsCount: 122,
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=80",
+    description: "Master customer acquisition, Google Meta Ads optimization, viral TikTok/Reels content funnels, and data-driven marketing analytics used by hyper-growth tech startups.",
+    highlights: [
+      "Managing Live Google Ads & Meta Ad Budgets",
+      "Advanced Technical SEO & AEO Strategies",
+      "Real Case Studies from Zomato & Zepto",
+      "Digital Marketer Starter Resource Pack"
+    ],
+    agenda: [
+      { time: "02:00 PM", title: "The 2026 Growth Marketing Playbook" },
+      { time: "03:15 PM", title: "Paid Ads: Copy, Creative & ROAS Optimization" },
+      { time: "04:30 PM", title: "Viral Social Content & Influencer Strategy" },
+      { time: "05:45 PM", title: "Live Ad Campaign Teardowns & Q&A" }
+    ],
+    organizer: {
+      name: "Marketing & Strategy Student Forum",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=200&q=80",
+      contact: "growth@eventora.edu"
+    },
+    totalSeats: 180,
+    availableSeats: 52,
+    ticketTiers: [
+      { id: "tier-std", name: "Student Delegate Pass", price: 149, perks: "Session entry + Ad templates + Certificate" }
+    ],
+    isTrending: false,
+    isFeatured: false,
+    tags: ["Marketing", "SEO", "Business", "Startups", "Growth"]
+  },
+  {
+    id: "evt-48",
+    title: "CaseCrack 2026: National Inter-B-School Strategy Challenge",
+    category: "Business",
+    date: "2026-12-12",
+    time: "09:30 AM",
+    venue: "Executive Boardroom & Syndicate Rooms",
+    city: "Chandigarh",
+    price: 0,
+    rating: 4.9,
+    reviewsCount: 140,
+    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=80",
+    description: "Crack a live turnaround business case for a high-growth D2C brand. Present strategic financial models, operational fixes, and marketing plans to McKinsey and BCG alumni.",
+    highlights: [
+      "Live Unreleased Business Case Study",
+      "Evaluated by Top Tier Management Consultants",
+      "Cash Prize of ₹75,000 for Winners",
+      "Fast-Track Summer Internship Interviews"
+    ],
+    agenda: [
+      { time: "09:30 AM", title: "Case Problem Briefing & Data Room Release" },
+      { time: "10:30 AM", title: "Team Strategy & Deck Formulation (3 Hours)" },
+      { time: "02:30 PM", title: "Final Boardroom Pitch Presentations" },
+      { time: "05:00 PM", title: "Judges Feedback & Cash Prize Distribution" }
+    ],
+    organizer: {
+      name: "Consulting & Strategy Club",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      contact: "casecrack@eventora.edu"
+    },
+    totalSeats: 200,
+    availableSeats: 64,
+    ticketTiers: [
+      { id: "tier-free", name: "Team Registration (Up to 4)", price: 0, perks: "Case pack + Presentation access + Certificate" }
+    ],
+    isTrending: true,
+    isFeatured: true,
+    tags: ["Case Study", "Consulting", "Business", "Free", "Competition"]
+  },
+  {
+    id: "evt-49",
+    title: "FinTech & Web3 Frontier: Decentralized Finance Symposium",
+    category: "Business",
+    date: "2026-12-16",
+    time: "11:00 AM",
+    venue: "Auditorium Hall C, Tech Block",
+    city: "Bengaluru",
+    price: 199,
+    rating: 4.8,
+    reviewsCount: 118,
+    image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1000&q=80",
+    description: "Explore the bleeding edge of payments: CBDCs, cross-border UPI integration, zero-knowledge proofs, smart contract security audits, and institutional decentralized finance.",
+    highlights: [
+      "Smart Contract Security Audit Live Demo",
+      "UPI 2.0 & Cross-Border Payment Architecture",
+      "Networking with FinTech Unicorn Founders",
+      "Web3 Developer Grants & Hacker Kits"
+    ],
+    agenda: [
+      { time: "11:00 AM", title: "India's Digital Public Infrastructure & FinTech" },
+      { time: "12:30 PM", title: "Smart Contract Vulnerabilities & Zero-Day Auditing" },
+      { time: "02:30 PM", title: "Founder Panel: Bootstrapping vs VC in Web3" },
+      { time: "04:30 PM", title: "Developer Grants Pitch & Networking Mixer" }
+    ],
+    organizer: {
+      name: "FinTech & Blockchain Research Group",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      contact: "fintech@eventora.edu"
+    },
+    totalSeats: 220,
+    availableSeats: 70,
+    ticketTiers: [
+      { id: "tier-std", name: "Delegate Pass", price: 199, perks: "Symposium access + Whitepaper book + Coffee" }
+    ],
+    isTrending: false,
+    isFeatured: false,
+    tags: ["FinTech", "Blockchain", "Web3", "Business", "Payments"]
+  },
+  {
+    id: "evt-50",
+    title: "Campus Esports Arena: BGMI & Counter-Strike 2 Major",
+    category: "Entertainment",
+    date: "2026-11-30",
+    time: "11:00 AM",
+    venue: "High-Performance Gaming Lab & Arena",
+    city: "Chandigarh",
+    price: 149,
+    rating: 4.9,
+    reviewsCount: 280,
+    image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1000&q=80",
+    description: "Cheer or compete in 5v5 CS2 bomb defusal and 4-man squad BGMI battle royale matches on 240Hz tournament rigs with live shoutcasting on Twitch and YouTube.",
+    highlights: [
+      "240Hz High-End RTX 4080 Gaming Rigs",
+      "Live Professional Esports Shoutcasters",
+      "Massive LED Spectator Displays & Lounge",
+      "Prize Pool of ₹1,00,000 + Razer Peripherals"
+    ],
+    agenda: [
+      { time: "11:00 AM", title: "CS2 Group Stages (Best of 1)" },
+      { time: "02:00 PM", title: "BGMI Custom Rooms: Erangel & Miramar (6 Matches)" },
+      { time: "05:30 PM", title: "CS2 Grand Finals (Best of 3 Maps)" },
+      { time: "08:00 PM", title: "Esports Trophy Handout & Stream Highlights" }
+    ],
+    organizer: {
+      name: "Campus Gaming & Esports League",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=200&q=80",
+      contact: "esports@eventora.edu"
+    },
+    totalSeats: 400,
+    availableSeats: 88,
+    ticketTiers: [
+      { id: "tier-std", name: "Spectator Arena Pass", price: 149, perks: "Gaming lounge access + Energy drink" },
+      { id: "tier-squad", name: "Squad Tournament Entry", price: 499, perks: "Team of 4 entry + Custom jersey" }
+    ],
+    isTrending: true,
+    isFeatured: true,
+    tags: ["Gaming", "Esports", "BGMI", "CS2", "Entertainment"]
+  },
+  {
+    id: "evt-51",
+    title: "Zaika Street: The Grand Campus Food & Mocktail Carnival",
+    category: "Entertainment",
+    date: "2026-12-03",
+    time: "04:00 PM",
+    venue: "Central Plaza Boulevard & Food Court",
+    city: "Chandigarh",
+    price: 0,
+    rating: 4.9,
+    reviewsCount: 340,
+    image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80",
+    description: "Savor gourmet delights from 40+ student-run culinary stalls and iconic regional street food vendors. Live acoustic sets, food eating contests, and viral culinary creations.",
+    highlights: [
+      "40+ Diverse Regional Food & Dessert Stalls",
+      "Golgappa & Spicy Wings Eating Challenge",
+      "Student Chef Master Culinary Award",
+      "Live Acoustic Music Stages Throughout"
+    ],
+    agenda: [
+      { time: "04:00 PM", title: "Carnival Gates Open & Food Tastings" },
+      { time: "06:00 PM", title: "Spicy Wings & Golgappa Championship" },
+      { time: "07:30 PM", title: "Acoustic Band Performances on Lawn" },
+      { time: "09:30 PM", title: "Best Student Food Stall Trophy Presentation" }
+    ],
+    organizer: {
+      name: "Hospitality & Student Entrepreneurship Society",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=200&q=80",
+      contact: "foodfest@eventora.edu"
+    },
+    totalSeats: 1200,
+    availableSeats: 310,
+    ticketTiers: [
+      { id: "tier-free", name: "Free Carnival Entry", price: 0, perks: "Free entry to food carnival + music stages" }
+    ],
+    isTrending: true,
+    isFeatured: true,
+    tags: ["Food Fest", "Carnival", "Entertainment", "Free", "Music"]
+  },
+  {
+    id: "evt-52",
+    title: "EcoSummit 2026: Youth Climate Action & Green Campus Hack",
+    category: "Lifestyle",
+    date: "2026-12-01",
+    time: "09:30 AM",
+    venue: "Solar Energy Park & Sustainable Tech Pavilions",
+    city: "Mohali",
+    price: 0,
+    rating: 4.8,
+    reviewsCount: 112,
+    image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1000&q=80",
+    description: "Pitch sustainable engineering and behavioral solutions for zero-waste campuses, solar microgrids, rainwater harvesting, and single-use plastic eradication.",
+    highlights: [
+      "Campus Sustainability Innovation Hackathon",
+      "Seed Grant of ₹1,00,000 for Winning Pilot",
+      "Exhibition of Zero-Carbon Student Tech",
+      "All Registered Attendees Receive Bamboo Sapling"
+    ],
+    agenda: [
+      { time: "09:30 AM", title: "Opening Address: Carbon-Neutral University Goals" },
+      { time: "11:00 AM", title: "Green Hackathon Pitch Sessions" },
+      { time: "02:00 PM", title: "Sustainable Tech Demos: Biogas & Solar" },
+      { time: "04:30 PM", title: "Grant Announcement & Sapling Distribution" }
+    ],
+    organizer: {
+      name: "Campus Sustainability & Climate Action Forum",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80",
+      contact: "ecosummit@eventora.edu"
+    },
+    totalSeats: 250,
+    availableSeats: 75,
+    ticketTiers: [
+      { id: "tier-free", name: "Green Delegate Pass", price: 0, perks: "Summit entry + Free bamboo sapling + Certificate" }
+    ],
+    isTrending: false,
+    isFeatured: false,
+    tags: ["Sustainability", "Climate", "Environment", "Free", "Green"]
+  },
+  {
+    id: "evt-53",
+    title: "LifeSaver: Campus Blood Donation & Community Health Drive",
+    category: "Lifestyle",
+    date: "2026-11-19",
+    time: "09:00 AM",
+    venue: "University Dispensary & Red Cross Medical Van",
+    city: "Chandigarh",
+    price: 0,
+    rating: 4.9,
+    reviewsCount: 290,
+    image: "https://images.unsplash.com/photo-1615461066841-6116e61058f4?auto=format&fit=crop&w=1000&q=80",
+    description: "Give the gift of life. Joint voluntary blood donation camp in association with PGIMER Chandigarh and Indian Red Cross Society with free health and hemoglobin checkups.",
+    highlights: [
+      "Joint Camp with Doctors from PGIMER Chandigarh",
+      "Free Health Screening & Blood Group Card",
+      "Refreshments & Fruit Juice Basket for Donors",
+      "Official Govt. Red Cross Donor Certificate"
+    ],
+    agenda: [
+      { time: "09:00 AM", title: "Donor Registration & Health Screening" },
+      { time: "09:30 AM", title: "Voluntary Blood Donation Batches" },
+      { time: "01:30 PM", title: "Awareness Session: Thalassemia Support" },
+      { time: "04:00 PM", title: "Closing Count & Certificate Distribution" }
+    ],
+    organizer: {
+      name: "National Service Scheme (NSS) & Youth Red Cross",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80",
+      contact: "redcross@eventora.edu"
+    },
+    totalSeats: 300,
+    availableSeats: 110,
+    ticketTiers: [
+      { id: "tier-free", name: "Voluntary Donor Pass", price: 0, perks: "Medical checkup + Fruit kit + Donor badge" }
+    ],
+    isTrending: false,
+    isFeatured: true,
+    tags: ["Health", "Blood Donation", "NSS", "Free", "Community"]
+  },
+  {
+    id: "evt-54",
+    title: "Global Mosaic: International Student Cultural Exchange",
+    category: "Cultural",
+    date: "2026-12-14",
+    time: "04:30 PM",
+    venue: "International Students Lounge, Block H",
+    city: "Chandigarh",
+    price: 0,
+    rating: 4.9,
+    reviewsCount: 168,
+    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80",
+    description: "Celebrate global diversity! Students from 20+ countries showcase traditional folk dances, ethnic cuisines, cultural attire, and language-exchange tables in an inspiring afternoon.",
+    highlights: [
+      "Traditional Attire Parade from 20+ Countries",
+      "International Food Tasting Stalls",
+      "Global Music & Cultural Dance Showcase",
+      "Buddy Program for New International Freshers"
+    ],
+    agenda: [
+      { time: "04:30 PM", title: "Parade of Nations & Flag Ceremony" },
+      { time: "05:15 PM", title: "International Student Folk Performances" },
+      { time: "06:45 PM", title: "World Cuisine Tasting & Language Tables" },
+      { time: "08:00 PM", title: "Global Harmony Circle & Group Photo" }
+    ],
+    organizer: {
+      name: "Office of International Affairs & Global Student Council",
+      verified: true,
+      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80",
+      contact: "international@eventora.edu"
+    },
+    totalSeats: 350,
+    availableSeats: 95,
+    ticketTiers: [
+      { id: "tier-free", name: "Global Attendee Pass", price: 0, perks: "Cultural pavilion access + Food tasting pass" }
+    ],
+    isTrending: true,
+    isFeatured: false,
+    tags: ["International", "Cultural", "Exchange", "Free", "Diversity"]
+  }
+];
+// Seed Reviews Data for EVENTORA Platform
+export const initialReviews = [
+  {
+    id: "rev-1",
+    eventId: "evt-1",
+    author: "Aarav Sharma",
+    college: "CSE AI & ML, 3rd Year",
+    rating: 5,
+    date: "2026-08-15",
+    comment: "The previous edition of this AI summit was incredible! The live agent demo completely changed how I build projects. Definitely attending this year!",
+    avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=120&q=80"
+  },
+  {
+    id: "rev-2",
+    eventId: "evt-1",
+    author: "Riya Verma",
+    college: "ECE, 4th Year",
+    rating: 5,
+    date: "2026-08-18",
+    comment: "Great speaker lineup and practical coding sessions. The certificate and recruiter networking are very helpful for campus placements.",
+    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80"
+  },
+  {
+    id: "rev-3",
+    eventId: "evt-2",
+    author: "Kabir Singh",
+    college: "Mechanical Engg, 2nd Year",
+    rating: 5,
+    date: "2026-08-20",
+    comment: "VibeWave was the highlight of last semester! Electric atmosphere, amazing sound systems, and great crowd management.",
+    avatar: "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=120&q=80"
+  },
+  {
+    id: "rev-4",
+    eventId: "evt-4",
+    author: "Simran Kaur",
+    college: "IT, 3rd Year",
+    rating: 5,
+    date: "2026-08-21",
+    comment: "Best UI/UX workshop on campus. The mentor reviewed my Figma design individually and gave valuable feedback.",
+    avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
   }
 ];

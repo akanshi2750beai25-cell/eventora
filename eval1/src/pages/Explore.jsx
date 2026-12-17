@@ -1,14 +1,13 @@
-import './Explore.css';
 import React, { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { 
-  Search, SlidersHorizontal, Grid, List, 
-  RotateCcw, Sparkles, Filter, X 
+  Search, SlidersHorizontal, LayoutGrid, List, 
+  RotateCcw, Sparkles, Filter, X, ChevronLeft, ChevronRight 
 } from 'lucide-react';
-import { useEvents } from '../../context/EventContext';
-import EventCard from '../../components/EventCard/EventCard';
-import FilterPanel from '../../components/FilterPanel/FilterPanel';
-import SearchBar from '../../components/SearchBar/SearchBar';
+import { useEvents } from '../context/EventContext';
+import EventCard from '../components/EventCard';
+import FilterPanel from '../components/FilterPanel';
+import SearchBar from '../components/SearchBar';
 
 export default function Explore() {
   const { events } = useEvents();
@@ -23,6 +22,15 @@ export default function Explore() {
   const [onlyAvailable, setOnlyAvailable] = useState(false);
   const [sortBy, setSortBy] = useState(searchParams.get('sort') || 'trending');
   const [viewMode, setViewMode] = useState('grid'); // 'grid' | 'list'
+
+  // Pagination State (Requirement #5)
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageSize = 12;
+
+  // Reset page to 1 when filters or search change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchTerm, selectedCategory, selectedCity, selectedBudget, selectedDateFilter, onlyAvailable, sortBy]);
 
   // Update query params when key filters change
   useEffect(() => {
@@ -44,13 +52,14 @@ export default function Explore() {
     setSelectedDateFilter('all');
     setOnlyAvailable(false);
     setSortBy('trending');
+    setCurrentPage(1);
     setSearchParams({}, { replace: true });
   };
 
   // High-performance filter & sort using useMemo
   const filteredEvents = useMemo(() => {
     return events.filter((event) => {
-      // 1. Keyword search (Name, Category, City, Organizer, Tags, Description)
+      // 1. Keyword search (Name, Category, City, Venue, Organizer, Tags, Description)
       if (searchTerm.trim()) {
         const query = searchTerm.toLowerCase();
         const matchesTitle = event.title?.toLowerCase().includes(query);
@@ -106,11 +115,21 @@ export default function Explore() {
     });
   }, [events, searchTerm, selectedCategory, selectedCity, selectedBudget, onlyAvailable, selectedDateFilter, sortBy]);
 
+  // Derived Pagination
+  const totalPages = Math.ceil(filteredEvents.length / pageSize) || 1;
+  const paginatedEvents = useMemo(() => {
+    const startIndex = (currentPage - 1) * pageSize;
+    return filteredEvents.slice(startIndex, startIndex + pageSize);
+  }, [filteredEvents, currentPage, pageSize]);
+
   const activeFilterCount = (selectedCategory !== 'All' ? 1 : 0) +
     (selectedCity !== 'All' ? 1 : 0) +
     (selectedBudget !== 'all' ? 1 : 0) +
     (onlyAvailable ? 1 : 0) +
     (searchTerm ? 1 : 0);
+
+  const startRecord = (currentPage - 1) * pageSize + 1;
+  const endRecord = Math.min(currentPage * pageSize, filteredEvents.length);
 
   return (
     <div className="section-py" style={{ minHeight: '80vh' }}>
@@ -127,7 +146,7 @@ export default function Explore() {
             Explore All Campus Events
           </h1>
           <p style={{ color: 'var(--text-secondary)' }}>
-            Discover upcoming hackathons, fests, sports tournaments, comedy shows, and workshops.
+            Discover upcoming hackathons, tech workshops, music fests, sports tournaments, startup pitch arenas, and cultural showcases.
           </p>
         </div>
 
@@ -144,7 +163,7 @@ export default function Explore() {
         </div>
 
         {/* Main Content Layout: Filters Sidebar + Events Grid */}
-        <div className="explore-layout" style={{ display: 'grid', gridTemplateColumns: '280px 1fr', gap: '32px' }}>
+        <div className="explore-layout">
           {/* Filter Sidebar */}
           <FilterPanel
             selectedCategory={selectedCategory}
@@ -166,7 +185,7 @@ export default function Explore() {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', flexWrap: 'wrap', gap: '14px', background: 'var(--bg-surface)', padding: '14px 20px', borderRadius: 'var(--radius-lg)', border: '1px solid var(--border-color)' }}>
               <div>
                 <span style={{ fontWeight: 700, fontSize: '0.95rem' }}>
-                  Showing {filteredEvents.length} {filteredEvents.length === 1 ? 'Event' : 'Events'}
+                  Showing {filteredEvents.length > 0 ? `${startRecord}–${endRecord} of ${filteredEvents.length}` : '0'} Events
                 </span>
                 {activeFilterCount > 0 && (
                   <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginLeft: '8px' }}>
@@ -176,6 +195,28 @@ export default function Explore() {
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                {/* View Mode Toggle */}
+                <div className="view-mode-toggle">
+                  <button
+                    type="button"
+                    className={`view-mode-btn ${viewMode === 'grid' ? 'active' : ''}`}
+                    onClick={() => setViewMode('grid')}
+                    title="Grid View"
+                    aria-label="Grid View"
+                  >
+                    <LayoutGrid size={16} />
+                  </button>
+                  <button
+                    type="button"
+                    className={`view-mode-btn ${viewMode === 'list' ? 'active' : ''}`}
+                    onClick={() => setViewMode('list')}
+                    title="List View"
+                    aria-label="List View"
+                  >
+                    <List size={16} />
+                  </button>
+                </div>
+
                 {/* Sort Selector */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.88rem' }}>
                   <span style={{ color: 'var(--text-muted)' }}>Sort By:</span>
@@ -230,6 +271,7 @@ export default function Explore() {
                   </span>
                 )}
                 <button
+                  type="button"
                   onClick={handleResetFilters}
                   style={{ background: 'none', border: 'none', color: 'var(--primary-teal-light)', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
                 >
@@ -239,12 +281,65 @@ export default function Explore() {
             )}
 
             {/* Events Grid or Empty State */}
-            {filteredEvents.length > 0 ? (
-              <div className="grid-3">
-                {filteredEvents.map((event) => (
-                  <EventCard key={event.id} event={event} />
-                ))}
-              </div>
+            {paginatedEvents.length > 0 ? (
+              <>
+                <div className={viewMode === 'grid' ? 'grid-3' : 'events-list-view'}>
+                  {paginatedEvents.map((event) => (
+                    <EventCard key={event.id} event={event} layout={viewMode} />
+                  ))}
+                </div>
+
+                {/* Pagination Controls */}
+                {totalPages > 1 && (
+                  <div className="pagination-wrapper">
+                    <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+                      Page {currentPage} of {totalPages}
+                    </span>
+
+                    <div className="pagination-pages">
+                      <button
+                        type="button"
+                        className="pagination-page-btn"
+                        disabled={currentPage === 1}
+                        onClick={() => {
+                          setCurrentPage((p) => Math.max(1, p - 1));
+                          window.scrollTo({ top: 320, behavior: 'smooth' });
+                        }}
+                        aria-label="Previous Page"
+                      >
+                        <ChevronLeft size={16} />
+                      </button>
+
+                      {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                        <button
+                          key={page}
+                          type="button"
+                          className={`pagination-page-btn ${currentPage === page ? 'active' : ''}`}
+                          onClick={() => {
+                            setCurrentPage(page);
+                            window.scrollTo({ top: 320, behavior: 'smooth' });
+                          }}
+                        >
+                          {page}
+                        </button>
+                      ))}
+
+                      <button
+                        type="button"
+                        className="pagination-page-btn"
+                        disabled={currentPage === totalPages}
+                        onClick={() => {
+                          setCurrentPage((p) => Math.min(totalPages, p + 1));
+                          window.scrollTo({ top: 320, behavior: 'smooth' });
+                        }}
+                        aria-label="Next Page"
+                      >
+                        <ChevronRight size={16} />
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </>
             ) : (
               <div className="card" style={{ textAlign: 'center', padding: '64px 24px' }}>
                 <div style={{ width: '64px', height: '64px', borderRadius: '50%', background: 'var(--bg-input)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px', color: 'var(--text-muted)' }}>

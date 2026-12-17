@@ -1,7 +1,6 @@
-import './FilterPanel.css';
 import React from 'react';
 import { Filter, RotateCcw, DollarSign, Calendar, MapPin, Layers } from 'lucide-react';
-import { categories } from '../../data/categoriesData';
+import { categories } from '../data/categoriesData';
 
 export default function FilterPanel({
   selectedCategory,
@@ -117,10 +116,13 @@ export default function FilterPanel({
           value={selectedCity}
           onChange={(e) => onCityChange(e.target.value)}
         >
-          <option value="All">All Cities</option>
+          <option value="All">All Cities & Campuses</option>
           <option value="Chandigarh">Chandigarh</option>
           <option value="Mohali">Mohali</option>
           <option value="Panchkula">Panchkula</option>
+          <option value="Delhi">Delhi</option>
+          <option value="Bengaluru">Bengaluru</option>
+          <option value="Jaipur">Jaipur</option>
         </select>
       </div>
 
